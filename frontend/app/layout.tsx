@@ -20,9 +20,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Al Kissan Foods",
   description: "Al Kissan Foods – pure, natural Multigrain, Gluten Free and Barley flour from Pakistan. Halal & ISO certified. Cash on Delivery all over Pakistan.",
-  icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
+  metadataBase: new URL("https://alkissanfoods.com"),
+  openGraph: {
+    title: "Al Kissan Foods – Live Natural, Eat Natural",
+    description: "Pure Multigrain, Gluten Free and Barley flour. Available in 90+ stores across Pakistan. Cash on Delivery.",
+    url: "https://alkissanfoods.com",
+    siteName: "Al Kissan Foods",
+    images: [{ url: "/logo-square.png", width: 512, height: 512, alt: "Al Kissan Foods logo" }],
+    locale: "en_PK",
+    type: "website",
   },
 };
 
@@ -34,6 +40,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-white text-gray-900">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Al Kissan Foods",
+              legalName: "AK Organics Food Pvt. Ltd",
+              url: "https://alkissanfoods.com",
+              logo: "https://alkissanfoods.com/logo-square.png",
+              telephone: "+92-300-4809083",
+              email: "akorganicsfoodpvtltd@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Office 305, Sector A2, Block 4, Haider Road, Township",
+                addressLocality: "Lahore",
+                addressCountry: "PK",
+              },
+            }),
+          }}
+        />
 
         {/* GA4 */}
         <Script

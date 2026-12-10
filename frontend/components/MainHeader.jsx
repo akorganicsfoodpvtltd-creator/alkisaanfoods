@@ -503,6 +503,7 @@ export default function MainHeader() {
   const navItems = [
     { label: "Home", path: "/" },
     { label: "Products", hash: "products" },
+    { label: "Diet Plan", path: "/diet-plan" },
     { label: "Dietician", hash: "dietician" },
     { label: "Blog & Recipes", hash: "blog-recipes" },
     { label: "About Us", hash: "about-us" },

@@ -121,7 +121,7 @@ export default function FloatingChatbot() {
     setTyping(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/chatbot/chat", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app"}/api/chatbot/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input })
