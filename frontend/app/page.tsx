@@ -1,7 +1,8 @@
 import TopHeader from "../components/TopHeader";
 import MainHeader from "../components/MainHeader";
 import HeadlineTicker from "../components/HeadlineTicker";
-import HeroSlider from "../components/HeroSlider";
+import Hero3DBag from "../components/Hero3DBag";
+import NearestStoreSection from "../components/NearestStoreSection";
 
 import ProductsSection from "../components/ProductsSection";
 import DietitianSection from "../components/DietitianSection";
@@ -19,8 +20,11 @@ export default function Home() {
     <div className="relative">
      
 
-      {/* Hero / Slider */}
-      <HeroSlider />
+      {/* Hero: 3D bag */}
+      <Hero3DBag />
+
+      {/* Find nearest store + stores slider */}
+      <NearestStoreSection />
  {/* Certifications Section */}
       <section id="certifications">
         <CertificationSection />
