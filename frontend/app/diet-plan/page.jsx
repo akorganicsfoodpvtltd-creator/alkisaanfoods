@@ -231,12 +231,15 @@ export default function DietPlanPage() {
             {/* dietitian + live result */}
             <aside className="flex h-fit flex-col gap-6 lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
-              <img src={DOCTOR.photo} alt={`${DOCTOR.name}, ${DOCTOR.title}`} className="aspect-[4/3] w-full object-cover object-top" />
+              <div className="relative">
+                <img src={DOCTOR.photo} alt={`Illustration of ${DOCTOR.name}, ${DOCTOR.title}`} className="aspect-[4/3] w-full object-cover object-top" />
+                <span className="absolute bottom-2 right-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">AI illustration</span>
+              </div>
               <div className="p-6">
                 <p className="text-sm font-semibold uppercase tracking-wide text-[#3DBE29]">Your plan is made by</p>
                 <h2 className="text-2xl font-extrabold text-[#1c2340]">{DOCTOR.name}</h2>
                 <p className="text-gray-600">{DOCTOR.title} · {DOCTOR.degree}</p>
-                <p className="mt-3 text-sm text-gray-600">10+ years helping families manage diabetes, weight and digestion with simple Pakistani meals.</p>
+                <p className="mt-3 text-sm text-gray-600">Personal plans for weight, sugar and digestion, built around simple Pakistani meals and Al Kissan flours.</p>
                 <a href={`https://wa.me/${WHATSAPP}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
                   <FaWhatsapp /> 0300-4809083
                 </a>
