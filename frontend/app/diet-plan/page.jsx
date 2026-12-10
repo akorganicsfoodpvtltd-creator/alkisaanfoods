@@ -11,6 +11,7 @@ const BANK = {
   iban: "PK21MEZN0002920108975414",
 };
 const WHATSAPP = "923004809083";
+const DOCTOR = { name: "Dr. Saira Hayat", title: "Senior Dietitian & Nutritionist", degree: "M.Phil Clinical Nutrition", photo: "/dietician.png" };
 
 const VIDEOS = [
   { id: "Fc-TfW6UlLc", title: "Al Kissan Multigrain Flour" },
@@ -227,8 +228,21 @@ export default function DietPlanPage() {
               </button>
             </form>
 
-            {/* live result */}
-            <aside className="h-fit rounded-3xl bg-white p-6 shadow-sm md:p-8 lg:sticky lg:top-28">
+            {/* dietitian + live result */}
+            <aside className="flex h-fit flex-col gap-6 lg:sticky lg:top-28">
+            <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
+              <img src={DOCTOR.photo} alt={`${DOCTOR.name}, ${DOCTOR.title}`} className="aspect-[4/3] w-full object-cover object-top" />
+              <div className="p-6">
+                <p className="text-sm font-semibold uppercase tracking-wide text-[#3DBE29]">Your plan is made by</p>
+                <h2 className="text-2xl font-extrabold text-[#1c2340]">{DOCTOR.name}</h2>
+                <p className="text-gray-600">{DOCTOR.title} · {DOCTOR.degree}</p>
+                <p className="mt-3 text-sm text-gray-600">10+ years helping families manage diabetes, weight and digestion with simple Pakistani meals.</p>
+                <a href={`https://wa.me/${WHATSAPP}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
+                  <FaWhatsapp /> 0300-4809083
+                </a>
+              </div>
+            </div>
+            <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
               <h2 className="text-xl font-extrabold text-[#1c2340]">Your quick health check</h2>
               {stats ? (
                 <>
@@ -256,6 +270,7 @@ export default function DietPlanPage() {
               ) : (
                 <p className="mt-3 text-gray-500">Enter your age, height and weight to see your BMI and daily calorie estimate.</p>
               )}
+            </div>
             </aside>
           </div>
         )}
