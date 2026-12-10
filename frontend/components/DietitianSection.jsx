@@ -35,16 +35,17 @@ export default function DietitianSection() {
             {/* Left Side - Profile */}
             <div className="lg:w-2/5 p-8 md:p-10 bg-gradient-to-b from-green-50/30 to-white dark:from-green-50/30 dark:to-white">
               <div className="flex flex-col items-center">
-                <div className="relative mb-6">
+                <div className="relative mb-10">
                   <div className="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-8 border-white dark:border-white shadow-2xl relative">
                     <Image
                       src="/dietician.png"
-                      alt="Dr. Saira Hayat"
+                      alt="Illustration of Dr. Saira Hayat"
                       fill
                       className="object-cover"
                       priority
                     />
                   </div>
+                  <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] text-gray-500">AI illustration</span>
                   <div className="absolute -bottom-2 -right-2 bg-green-500 text-white p-3 rounded-full shadow-lg">
                     <MdVerified size={24} />
                   </div>
