@@ -117,7 +117,7 @@ export default function CertificationSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {[
             { imgSrc: "/trust-cod.png", imgAlt: "Cash on Delivery", num: "Cash on Delivery", label: "All Over Pakistan", desc: "Order now, pay when it arrives at your door" },
-            { imgSrc: "/trust-fast-delivery.png", imgAlt: "Fast Delivery", num: "Fast Delivery", label: "Nationwide Shipping", desc: "Swift & reliable delivery to your doorstep" },
+            { imgSrc: "/trust-fast-delivery.png", imgAlt: "Fast Delivery", num: "Free Delivery", label: "All Over Pakistan", desc: "No delivery charges, delivered to your doorstep" },
             { imgSrc: "/trust-happy-customers.png", imgAlt: "Happy Customers", num: "100,000+", label: "Happy Customers", desc: "Thousands of satisfied customers across Pakistan" },
             { imgSrc: "/trust-14-days.png", imgAlt: "14 Days Easy Return", num: "14 Days", label: "Happiness Guarantee", desc: "Not satisfied? Full money back, no questions asked" },
           ].map((s, i) => (

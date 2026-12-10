@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
-import { FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import { FaMapMarkerAlt, FaWhatsapp, FaTruck } from "react-icons/fa";
 
 // One entry per flour. Bag images live in /public/bags (front + back cut-outs).
 const BAGS = [
@@ -172,7 +172,7 @@ export default function Hero3DBag() {
               href="#products"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#1b2a6b] shadow-lg transition hover:bg-[#fff8e0]"
             >
-              Order Online · COD
+              Order Online · Free Delivery
             </Link>
             <a
               href="https://wa.me/923004809083"
@@ -261,7 +261,9 @@ export default function Hero3DBag() {
           </div>
         </div>
       </div>
-      <p className="pb-4 text-center text-xs text-[#3b3311]/70">Scroll or drag to turn the bag</p>
+      <div className="bg-[#1b2a6b] py-3 text-center text-sm font-semibold text-white md:text-base">
+        <FaTruck className="mr-2 inline" aria-hidden="true" />Free Delivery all over Pakistan · Cash on Delivery · 14-day money-back guarantee
+      </div>
     </section>
   );
 }
