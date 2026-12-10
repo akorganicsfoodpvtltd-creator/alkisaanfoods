@@ -51,20 +51,20 @@ export default function DietitianSection() {
                 </div>
                 
                 <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-800 mb-1">Dr. Saira Hayat</h3>
-                <p className="text-gray-600 dark:text-gray-600 mb-6">M Phill in Clinical Nutrition</p>
+                <p className="text-gray-600 dark:text-gray-600 mb-6">M.Phil Clinical Nutrition</p>
 
                 <div className="w-full max-w-xs space-y-4">
                  <a
-                  href="tel:03124282909"
+                  href="tel:+923004809083"
                   className="flex items-center justify-center gap-3 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
                   style={{ backgroundColor: "rgba(23, 47, 132, 0.89)" }}
                 >
                   <FaPhoneAlt />
-                  <span>Call: 0312-4282909</span>
+                  <span>Call: 0300-4809083</span>
                 </a>
 
                   <a
-                    href="https://wa.me/923124282909"
+                    href="https://wa.me/923004809083"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-3 px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
@@ -105,7 +105,7 @@ export default function DietitianSection() {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 dark:text-gray-500">Email</p>
-                    <p className="font-medium text-gray-800 dark:text-gray-800">sairahayat787@gmail.com</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-800">akorganicsfoodpvtltd@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
