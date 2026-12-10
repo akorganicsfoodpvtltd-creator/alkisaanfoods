@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Al Kissan Foods – Homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF7EE}
+a{color:#1F4D2B}a:hover{color:#163a20}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #26301F; background: #FBF7EE; width: 100%">
+
+<div style="background: #1F4D2B; color: #F3EBD6; font-size: 13px; padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: center">
+<span>Cash on Delivery all over Pakistan</span><span>14-day money-back guarantee</span><span>Call / WhatsApp 0300 4809083</span>
+</div>
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">
+<img src="/_blob/ae376c1e9859a572df9af90aa260c116" alt="Al Kissan Foods logo" style="width: 64px; height: 64px; object-fit: contain">
+<span style="font-family: Fraunces, serif; font-size: 22px; font-weight: 700; color: #1F4D2B">Al Kissan Foods</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#products" style="text-decoration: none">Products</a><a href="#why" style="text-decoration: none">Why Multigrain</a><a href="#stores" style="text-decoration: none">Find a Store</a><a href="#dietitian" style="text-decoration: none">Dietitian</a><a href="#contact" style="text-decoration: none">Contact</a>
+</nav>
+<a href="#products" style="background: #E8B931; color: #26301F; font-weight: 600; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-size: 15px">Order Now</a>
+</header>
+
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-family: 'Noto Nastaliq Urdu', serif; font-size: 22px; color: #7A6A2E; line-height: 2">قدرتی اجزاء، صحت مند زندگی</span>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-size: 60px; line-height: 1.05; font-weight: 700; color: #1F4D2B">Live natural. Eat natural. Stay healthy.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5240; max-width: 520px">Multigrain, Gluten Free and Barley flour made from pure, natural grains – milled in Okara and delivered to your door anywhere in Pakistan.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#products" style="background: #1F4D2B; color: #FBF7EE; padding: 15px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Shop flours</a>
+<a href="#stores" style="border: 1.5px solid #1F4D2B; color: #1F4D2B; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none">Find a store near you</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 10px; font-size: 14px; color: #4A5240">
+<div><strong style="display: block; font-family: Fraunces, serif; font-size: 28px; color: #1F4D2B">100,000+</strong>happy customers</div>
+<div><strong style="display: block; font-family: Fraunces, serif; font-size: 28px; color: #1F4D2B">90+</strong>stores in Punjab</div>
+<div><strong style="display: block; font-family: Fraunces, serif; font-size: 28px; color: #1F4D2B">Halal</strong>&amp; ISO certified</div>
+</div>
+</div>
+<div style="background: #EFE4C6; border-radius: 32px; padding: 28px">
+<img src="/_blob/db55c2578ff8019e2edf0dffe5fe47cb" alt="Al Kissan flour range" style="width: 100%; aspect-ratio: 1125 / 620; object-fit: cover; border-radius: 20px; display: block">
+</div>
+</section>
+
+<section id="products" style="background: #FFFFFF; padding: 80px 24px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 36px">
+<div><p style="margin: 0 0 8px; color: #7A6A2E; font-weight: 600; letter-spacing: .08em; font-size: 13px">OUR FLOURS</p><h2 style="margin: 0; font-family: Fraunces, serif; font-size: 42px; color: #1F4D2B">Choose your atta</h2></div>
+<p style="margin: 0; max-width: 420px; color: #4A5240; line-height: 1.6">Every pack is tested and certified. Pay cash when it arrives.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="4">
+<article style="background: #FBF7EE; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 16px; background: #FFFFFF">
+<span style="align-self: flex-start; background: #E3EDD8; color: #1F4D2B; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px">{{p.tag}}</span>
+<h3 style="margin: 0; font-size: 19px; color: #26301F">{{p.name}}</h3>
+<p style="margin: 0; font-size: 14px; color: #5A6150; line-height: 1.5">{{p.note}}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px">
+<strong style="font-family: Fraunces, serif; font-size: 24px; color: #1F4D2B">{{p.price}}</strong>
+<button type="button" style="background: #1F4D2B; color: #FBF7EE; border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 14px; min-height: 44px">Add to cart</button>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="why" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; color: #7A6A2E; font-weight: 600; letter-spacing: .08em; font-size: 13px">WHY MULTIGRAIN</p>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 42px; line-height: 1.1; color: #1F4D2B">Nine natural grains in every roti</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5240">Wheat, maize, moringa, quinoa, flaxseed, sorghum, millet, barley and black chickpeas – rich in fibre, vitamins B and E, iron, magnesium and zinc.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 15px">
+<li style="background: #FFFFFF; padding: 14px 16px; border-radius: 14px">Helps manage blood sugar</li>
+<li style="background: #FFFFFF; padding: 14px 16px; border-radius: 14px">Supports weight control</li>
+<li style="background: #FFFFFF; padding: 14px 16px; border-radius: 14px">Good for heart health</li>
+<li style="background: #FFFFFF; padding: 14px 16px; border-radius: 14px">Better digestion</li>
+</ul>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{grains}}" as="g" hint-placeholder-count="9">
+<div style="background: #EFE4C6; border-radius: 18px; padding: 22px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Noto Nastaliq Urdu', serif; font-size: 20px; color: #1F4D2B; line-height: 1.9">{{g.ur}}</span>
+<span style="font-size: 13px; color: #5A6150">{{g.en}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #1F4D2B; color: #F3EBD6; padding: 64px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 34px; color: #FBF7EE">Certified by the authorities you trust</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<sc-for list="{{certs}}" as="c" hint-placeholder-count="7">
+<span style="border: 1px solid #6E8F6A; border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 500">{{c}}</span>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="dietitian" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px">
+<div style="background: #FFFFFF; border-radius: 32px; padding: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center">
+<div style="display: flex; gap: 20px; align-items: center">
+<div style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 50%; background: #E3EDD8; color: #1F4D2B; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 34px; font-weight: 700">SH</div>
+<div><p style="margin: 0 0 4px; color: #7A6A2E; font-weight: 600; font-size: 13px; letter-spacing: .08em">MEET OUR DIETITIAN</p><h3 style="margin: 0; font-family: Fraunces, serif; font-size: 28px; color: #1F4D2B">Dr. Saira Hayat</h3><p style="margin: 4px 0 0; color: #5A6150">M.Phil Clinical Nutrition · 10+ years</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: Fraunces, serif; font-size: 21px; line-height: 1.5; color: #26301F">“I recommend Al Kissan Multigrain Flour for diabetic patients, weight management and overall wellness.”</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://wa.me/923124282909" style="background: #E8B931; color: #26301F; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none">Ask on WhatsApp</a>
+<span style="padding: 12px 0; color: #5A6150; font-size: 14px">Mon–Sat, 10 AM – 6 PM</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="stores" style="background: #EFE4C6; padding: 80px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px">
+<div><p style="margin: 0 0 8px; color: #7A6A2E; font-weight: 600; letter-spacing: .08em; font-size: 13px">FIND A STORE</p><h2 style="margin: 0; font-family: Fraunces, serif; font-size: 42px; color: #1F4D2B">Available in 90+ stores</h2></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A5240">Search your city or store
+<input type="search" placeholder="e.g. Lahore, Rainbow Cash &amp; Carry" style="width: 340px; max-width: 100%; padding: 14px 18px; border-radius: 999px; border: 1.5px solid #C9B98A; background: #FFFFFF; font-size: 15px; font-family: inherit">
+</label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 20px">
+<strong style="display: block; font-size: 18px; color: #1F4D2B">{{c.city}}</strong>
+<span style="font-size: 14px; color: #5A6150">{{c.stores}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="background: #16331E; color: #D8E0CF; padding: 64px 24px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<img src="/_blob/ae376c1e9859a572df9af90aa260c116" alt="Al Kissan Foods logo" style="width: 80px; height: 80px; object-fit: contain; background: #FBF7EE; border-radius: 20px">
+<p style="margin: 0; line-height: 1.6; font-size: 14px">Pure, natural flour from farm to table. Live Natural. Eat Healthy.</p>
+</div>
+<div style="font-size: 14px; line-height: 1.7"><strong style="display: block; color: #FBF7EE; margin-bottom: 8px">Head Office</strong>Office 305, Sector A2, Block 4, Haider Road, Township, Lahore</div>
+<div style="font-size: 14px; line-height: 1.7"><strong style="display: block; color: #FBF7EE; margin-bottom: 8px">Contact</strong>+92 300 4809083<br>akorganicsfoodpvtltd@gmail.com</div>
+<div style="font-size: 14px; line-height: 1.7"><strong style="display: block; color: #FBF7EE; margin-bottom: 8px">Hours</strong>Mon–Fri 9 AM – 6 PM<br>Sat 10 AM – 4 PM · Sun closed</div>
+</div>
+<p style="max-width: 1240px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid #2E5137; font-size: 13px; color: #A9B6A0">© 2026 Al Kissan Foods · AK Organics Food Pvt. Ltd, Hujra Shah Muqeem, Okara</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+products: [
+{ name: 'Multigrain Flour 2.5 KG', tag: 'Best seller', note: '9 natural grains. Diabetic-friendly.', price: 'Rs 1,200', img: '/_blob/2ab9e302ab191f7f6ad3fcbce2a3621f' },
+{ name: 'Multigrain Flour 5 KG', tag: 'Family pack', note: 'Same 9 grains, bigger value.', price: 'Rs 2,200', img: '/_blob/8842e656a0e91ad75fbbda38adda7342' },
+{ name: 'Gluten Free Flour 2 KG', tag: 'Gluten free', note: 'For gluten sensitivity and celiac.', price: 'Rs 1,400', img: '/_blob/0c38a975c7a3bcb3b4fe5c7ca19cb298' },
+{ name: 'Barley Flour 1 KG', tag: 'High fibre', note: 'Pure jau atta for lighter rotis.', price: 'Rs 550', img: '/_blob/9cbc534755c9d73549e7d19e3ad38406' }
+],
+grains: [
+{ ur: 'گندم', en: 'Wheat' }, { ur: 'مکئی', en: 'Maize' }, { ur: 'مورنگا', en: 'Moringa' },
+{ ur: 'قنواہ', en: 'Quinoa' }, { ur: 'السی', en: 'Flaxseed' }, { ur: 'جوار', en: 'Sorghum' },
+{ ur: 'باجرا', en: 'Millet' }, { ur: 'جو', en: 'Barley' }, { ur: 'کالے چنے', en: 'Black chickpeas' }
+],
+certs: ['Punjab Food Authority', 'Halal Certified', 'ISO 22000', 'ISO 9001:2015', 'PSQCA', 'PCSIR Approved', 'Qarshi Labs'],
+cities: [
+{ city: 'Lahore', stores: 'Rainbow, Risen, Sawera, Decent & more' },
+{ city: 'Faisalabad', stores: 'Makkah City, Madina City, City C&C' },
+{ city: 'Sialkot', stores: 'Royal, Bajwa Mart, Falcon Grand' },
+{ city: 'Sadiqabad', stores: 'Q Mart, Alam Mart & pharmacies' },
+{ city: 'Khanpur', stores: 'VIP Store, Grocery Zone & more' },
+{ city: 'Multan', stores: 'KK Mart – 2 branches' },
+{ city: 'Rawalpindi', stores: 'Rainbow Bahria Town, Blazon' },
+{ city: 'More cities', stores: 'Okara, Gujranwala, Kharian, RYK…' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
