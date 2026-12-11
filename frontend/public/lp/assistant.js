@@ -70,7 +70,7 @@
   /* ---------- markup ---------- */
   var btn = document.createElement('button');
   btn.className = 'aka-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask the Al Kissan Foods Assistant');
-  btn.innerHTML = '<img src="' + LOGO + '" alt=""><i class="dot"></i><span>Ask Al Kissan</span>';
+  btn.innerHTML = '<img src="' + LOGO + '" alt=""><i class="dot"></i><span>Ask Al Kissan Foods</span>';
   var box = document.createElement('div');
   box.className = 'aka'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Al Kissan Foods Assistant');
   box.innerHTML = '<div class="aka-hd"><img src="' + LOGO + '" alt=""><div><b>Al Kissan Foods Assistant</b><small>Urdu · English · Roman Urdu · Orders</small></div><button type="button" aria-label="Close">×</button></div>' +

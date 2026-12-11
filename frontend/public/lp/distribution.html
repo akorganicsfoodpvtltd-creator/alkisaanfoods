@@ -124,6 +124,7 @@ form .btn{grid-column:1/-1;width:100%}
 .rise{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+ak-top{display:block;min-height:40px;background:#1b2a6b}ak-header{display:block;min-height:70px;background:#fff;position:sticky;top:0;z-index:50}ak-strip{display:block;min-height:52px;background:#16235f}@media(max-width:600px){ak-strip{min-height:46px}}html,body{overflow-x:clip;max-width:100%}
 </style>
 <!-- Google Analytics 4 + Facebook Pixel (same IDs as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G5VFWP8SH"></script>
@@ -131,10 +132,7 @@ form .btn{grid-column:1/-1;width:100%}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1886819212100847');fbq('track','PageView');</script>
 </head>
 <body>
-<header class="hd"><div class="wrap">
-  <a class="logo" href="/"><img src="/lp/img/logo.webp" alt="Al Kissan Foods logo"><span>Al Kissan Foods</span></a>
-  <a class="back" href="/">← Back To Home</a>
-</div></header>
+<ak-top></ak-top><ak-header></ak-header><ak-strip></ak-strip>
 
 <section class="hero">
   <img class="bg" src="/lp/video/poster.webp" alt="">
@@ -236,8 +234,8 @@ form .btn{grid-column:1/-1;width:100%}
   </div>
 </div></section>
 
-<a class="wafab" href="https://wa.me/923004809083?text=Assalam-o-Alaikum%2C%20Al%20Kissan%20Foods" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-tip="Chat With Us On WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a>
-<footer class="ft">© 2026 AK Organics Food Pvt. Ltd · <a href="/">www.alkissanfoods.com</a> · 0300-4809083</footer>
+<ak-footer></ak-footer>
+<script src="/lp/chrome.js"></script>
 
 <script>
 const df=document.getElementById('df'),R=[['Multigrain 5 KG',1600,'q1'],['Multigrain 2.5 KG',850,'q2'],['Gluten Free 2 KG',950,'q3'],['Barley 1 KG',330,'q4']];

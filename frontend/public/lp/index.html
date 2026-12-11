@@ -56,11 +56,11 @@ a{color:inherit}img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* --- navy header + navy store strip (white text), menu label, mobile lock --- */
-html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 .hd{background:#fff!important;border-bottom:1px solid #e6e8f0!important;box-shadow:0 2px 12px rgba(22,35,95,.06)}
 .logo{color:#16235f!important}
 .hd .nav a{color:#16235f!important}
-.hd a.btn,.hd .nav a.btn{color:#fff!important}
+.hd a.btn,.hd .nav a.btn,.hd .nav a.dist{color:#fff!important}
 .nav a:hover{color:#16235f;background:#eef1ff}
 .menu{background:#16235f!important;border-radius:999px!important;width:auto!important;padding:0 14px;gap:0!important;flex-direction:row!important}
 .menu .bars{display:flex;flex-direction:column;gap:5px}
@@ -617,6 +617,7 @@ $('cities').addEventListener('click',e=>{const t=e.target.closest('button');if(!
 $('allC').addEventListener('click',()=>{const h=document.querySelectorAll('#cities .hide');const open=$('allC').dataset.open==='1';document.querySelectorAll('#cities button').forEach((x,i)=>{if(i>=8)x.classList.toggle('hide',open)});$('allC').dataset.open=open?'0':'1';$('allC').textContent=open?`Show All ${document.querySelectorAll('#cities button').length} Cities`:'Show Fewer Cities';if(!open&&window.gsap)gsap.from('#cities button:nth-child(n+9)',{y:20,opacity:0,stagger:.04,duration:.4,clearProps:'all'})});
 $('q').addEventListener('input',drawStores);
 $('certList').addEventListener('click',e=>{const c=e.target.closest('.cf');if(c)c.classList.toggle('on')});
+if(/[?&]near=1/.test(location.search))setTimeout(()=>{document.getElementById('stores').scrollIntoView();$('locBtn').click()},900);
 $('topNear').addEventListener('click',e=>{e.preventDefault();document.getElementById('stores').scrollIntoView({behavior:'smooth'});$('locBtn').click()});
 $('locBtn').addEventListener('click',()=>{if(!navigator.geolocation){$('near').textContent='Location is not available in this browser.';return}
   navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];pickCity('All');$('near').textContent='Sorted by distance from you. The nearest store is at the top.';$('list').scrollIntoView({behavior:'smooth',block:'center'})},()=>{$('near').textContent='Location is off. Allow location in your browser, or pick your city above.'},{timeout:8000})});
