@@ -13,6 +13,7 @@ import initDatabase from "./initDB.js";
 import contactRoutes from './routes/contactRoutes.js';
 import ordersRoutes from './routes/orders.js';
 import emailRouter from './routes/email.js';
+import visitsRoutes from './routes/visits.js';
 import "./config/passport.js";
 
 dotenv.config();
@@ -64,6 +65,7 @@ app.use("/api/stores", storesRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/email', emailRouter);
 app.use('/api/orders', ordersRoutes);
+app.use('/api/visits', visitsRoutes);
 
 // HEALTH CHECK
 app.get('/api/health', (req, res) => {
