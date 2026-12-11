@@ -128,3 +128,14 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 - Only the company number 0300-4809083 is shown on the site. The doctor's personal number, WhatsApp and email are never shown.
 - Never paste passwords or API keys in chat or in these files.
 - The Cloudinary secret that was in the repo earlier should be regenerated in Cloudinary settings (if not done yet).
+
+## Update 11 Dec 2026 (afternoon)
+- Header: white background, "Al Kissan Foods" in dark blue (#16235f), Menu button dark blue with white "Menu" text; nav links dark blue; Wholesale button green with white text. Store strip stays navy with white store names, and is no longer sticky (it scrolls away with the page, so it does not jump over the cities section).
+- Phone dark mode cannot change site colours (`color-scheme: only light`). Mobile sideways scroll locked (`overflow-x:hidden`).
+- Grains: 9 circles zoom/tilt inside the circle with a gold glow, no cropping.
+- Diet section on homepage: 7 goal buttons (Sugar/Diabetes, Weight Loss, Weight Gain, Gluten Allergy, Blood Pressure, Cholesterol & Heart, Thyroid). Chosen goals go into the WhatsApp message and into /diet-plan?goal=… . "Make My Diet Plan" dark blue/white, "Ask On WhatsApp" WhatsApp green/white.
+- /diet-plan page: same 7 goals; reads ?goal= from the link.
+- Assistant (`public/lp/assistant.js`, also loaded on all Next pages via app/layout.tsx): name "Al Kissan Foods Assistant"; answers in Urdu script, English or Roman Urdu; "Wa Alaikum Assalam" for greetings; full order inside the chat (product → packs → name → phone → city → address → order ID AK-DDMM-NNNN → WhatsApp 923004809083).
+- AI answers: backend `routes/ai.js` (POST /api/ai, GET /api/ai/status) uses Google Gemini with Google Search. It stays OFF until `GEMINI_API_KEY` is set in Railway → backend service → Variables (key from aistudio.google.com, free tier). Never put the key in code or chat.
+- Visitor counter (top-left): shows the REAL all-time total ("1.2k visitors so far" style), today's real count on hover. Data: /api/visits (table site_visits).
+- Checkout (/checkout): every order also opens WhatsApp with the full order.
