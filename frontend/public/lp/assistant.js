@@ -1,4 +1,4 @@
-/* Al Kissan Assistant: answers from the website's own information.
+/* Al Kissan Foods Assistant: answers from the website's own information.
    Anything it does not know goes to the team on WhatsApp. */
 (function () {
   'use strict';
@@ -69,13 +69,13 @@
 
   /* ---------- markup ---------- */
   var btn = document.createElement('button');
-  btn.className = 'aka-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask the Al Kissan Assistant');
+  btn.className = 'aka-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask the Al Kissan Foods Assistant');
   btn.innerHTML = '<img src="' + LOGO + '" alt=""><i class="dot"></i><span>Ask Al Kissan</span>';
   var box = document.createElement('div');
-  box.className = 'aka'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Al Kissan Assistant');
-  box.innerHTML = '<div class="aka-hd"><img src="' + LOGO + '" alt=""><div><b>Al Kissan Assistant</b><small>Atta, prices, stores, delivery</small></div><button type="button" aria-label="Close">×</button></div>' +
+  box.className = 'aka'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Al Kissan Foods Assistant');
+  box.innerHTML = '<div class="aka-hd"><img src="' + LOGO + '" alt=""><div><b>Al Kissan Foods Assistant</b><small>Urdu · English · Roman Urdu · Orders</small></div><button type="button" aria-label="Close">×</button></div>' +
     '<div class="aka-log" aria-live="polite"></div>' +
-    '<form class="aka-f"><input type="text" placeholder="Apna sawal likhein… / Type your question" aria-label="Your question" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>' +
+    '<form class="aka-f"><input type="text" placeholder="Sawal likhein… / Type here… / یہاں لکھیں" aria-label="Your question" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>' +
     '<div class="aka-note">Jis sawal ka jawab yahan na mile, hamari team WhatsApp par jawab degi.</div>';
   document.body.appendChild(btn); document.body.appendChild(box);
   var log = box.querySelector('.aka-log'), form = box.querySelector('form'), input = form.querySelector('input');
@@ -100,7 +100,7 @@
     { t: '💰 Prices', ask: 'Prices' }, { t: '🩺 Sugar Patients', ask: 'Sugar ke mareez ke liye kaun sa atta?' },
     { t: '🌾 Gluten Free', ask: 'Gluten free atta' }, { t: '📍 Find A Store', ask: 'Store kahan hai?' },
     { t: '🚚 Delivery & Payment', ask: 'Delivery aur payment' }, { t: '🤝 Wholesale', ask: 'Wholesale rates' },
-    { t: '🥗 Diet Plan', ask: 'Diet plan' }
+    { t: '🥗 Diet Plan', ask: 'Diet plan' }, { t: '🛒 Order Now', run: function () { startOrder(null, 'ro'); } }
   ];
   function orderBtn(label, text) { return { t: label, href: wa(text), c: 'wa' }; }
 
@@ -142,12 +142,101 @@
     });
   }
 
+  var hist = [], aiOn = false, flow = null;
+  fetch(API + '/api/ai/status').then(function (r) { return r.json(); }).then(function (d) { aiOn = !!(d && d.enabled); }).catch(function () {});
+  function lang(t) {
+    if (/[\u0600-\u06FF]/.test(t)) return 'ur';
+    var w = ' ' + t.toLowerCase().replace(/[^a-z ]/g, ' ') + ' ';
+    var ro = (w.match(/ (hai|hain|kya|ka|ki|ke|mein|main|mujhe|aap|ap|kaise|kahan|chahiye|kitne|kitna|ko|se|nahi|haan|jee|ji|karna|karen|batao|bataen|acha|theek|kon|kaun|wala|wali) /g) || []).length;
+    var en = (w.match(/ (the|is|are|what|how|where|which|do|does|you|your|i|my|want|need|price|can|please|for|of|and|to|with|have) /g) || []).length;
+    return en > ro ? 'en' : 'ro';
+  }
+  function L(l, ro, en, ur) { return l === 'en' ? en : l === 'ur' ? ur : ro; }
+  function aiAnswer(raw, l) {
+    var t = document.createElement('div'); t.className = 'aka-typ'; t.textContent = L(l, 'soch raha hoon…', 'thinking…', 'سوچ رہا ہوں…'); log.appendChild(t); scroll();
+    fetch(API + '/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: raw, history: hist.slice(-6) }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        t.remove();
+        say(esc(d.reply).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<b>$1</b>'));
+        hist.push({ role: 'model', text: d.reply });
+        acts([{ t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: startOrder }, orderBtn(L(l, 'Team Se Baat', 'Talk To Our Team', 'ٹیم سے بات'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw)]);
+      })
+      .catch(function () { t.remove(); noAnswer(raw, l); });
+  }
+  function noAnswer(raw, l) {
+    say(L(l, 'Is sawal ka pakka jawab mere paas nahi. Al Kissan ki team WhatsApp par jawab degi: aap ka sawal saath bhej diya jayega.',
+      'I don\'t have an exact answer to that yet. The Al Kissan team will answer you on WhatsApp; your question goes with it.',
+      'اس سوال کا پکا جواب میرے پاس نہیں۔ الکسان کی ٹیم واٹس ایپ پر جواب دے گی، آپ کا سوال ساتھ بھیج دیا جائے گا۔'));
+    acts([orderBtn(L(l, 'Al Kissan Team Se Poochein', 'Ask The Al Kissan Team', 'الکسان ٹیم سے پوچھیں'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw), { t: 'Menu', run: function () { acts(MENU); } }]);
+  }
+  /* ---- order inside the chat: product → quantity → name → phone → city → address → WhatsApp ---- */
+  var OPC = [['mg5', 'Multigrain Atta 5 KG', 2450], ['mg25', 'Multigrain Atta 2.5 KG', 1450], ['gf', 'Gluten Free Atta 2 KG', 1550], ['barley', 'Barley Atta 1 KG', 650]];
+  function startOrder(pre, l) {
+    l = l || 'ro';
+    flow = { step: 'product', items: [], l: l };
+    var p = pre && OPC.filter(function (o) { return o[0] === pre; })[0];
+    if (p) { flow.cur = p; flow.step = 'qty'; return askQty(); }
+    say(L(l, '🛒 Zaroor! Kaun sa Al Kissan atta chahiye?', '🛒 Sure! Which Al Kissan atta would you like?', '🛒 ضرور! کون سا الکسان آٹا چاہیے؟'));
+    acts(OPC.map(function (o) { return { t: o[1] + ' · ' + rs(o[2]), run: function () { say(esc(o[1]), 'u'); flow.cur = o; flow.step = 'qty'; askQty(); } }; }));
+  }
+  function askQty() {
+    var l = flow.l;
+    say(L(l, '<b>' + flow.cur[1] + '</b>: kitne packet?', '<b>' + flow.cur[1] + '</b>: how many packs?', '<b>' + flow.cur[1] + '</b>: کتنے پیکٹ؟'));
+    acts([1, 2, 3, 4, 5].map(function (n) { return { t: String(n), run: function () { say(String(n), 'u'); gotQty(n); } }; }));
+  }
+  function gotQty(n) {
+    flow.items.push([flow.cur[1], n, flow.cur[2]]); flow.step = 'more';
+    var l = flow.l;
+    say(L(l, 'Theek hai. Aur koi atta add karna hai?', 'Done. Add another Al Kissan atta?', 'ٹھیک ہے۔ اور کوئی آٹا شامل کرنا ہے؟'));
+    acts([{ t: L(l, '➕ Aur Add Karein', '➕ Add More', '➕ اور شامل کریں'), run: function () { flow.step = 'product'; startOrderKeep(); } },
+          { t: L(l, '✅ Bas, Aage Chalein', '✅ That\'s All', '✅ بس، آگے چلیں'), c: 'rd', run: function () { flow.step = 'name'; say(L(l, 'Apna naam likhein:', 'Your name please:', 'اپنا نام لکھیں:')); input.focus(); } }]);
+  }
+  function startOrderKeep() {
+    var l = flow.l;
+    acts(OPC.map(function (o) { return { t: o[1] + ' · ' + rs(o[2]), run: function () { say(esc(o[1]), 'u'); flow.cur = o; flow.step = 'qty'; askQty(); } }; }));
+  }
+  function orderStep(text) {
+    var l = flow.l, v = text.trim();
+    if (flow.step === 'qty') { var n = parseInt(v, 10); if (n > 0 && n < 500) return gotQty(n); say(L(l, 'Packet ki ginti number mein likhein (maslan 2).', 'Please type the number of packs (e.g. 2).', 'پیکٹ کی تعداد نمبر میں لکھیں (مثلاً 2)۔')); return; }
+    if (flow.step === 'name') { flow.name = v; flow.step = 'phone'; say(L(l, 'Phone / WhatsApp number:', 'Phone / WhatsApp number:', 'فون / واٹس ایپ نمبر:')); return; }
+    if (flow.step === 'phone') { if (v.replace(/\D/g, '').length < 10) { say(L(l, 'Sahi phone number likhein (03XX-XXXXXXX).', 'Please type a correct phone number (03XX-XXXXXXX).', 'درست فون نمبر لکھیں (03XX-XXXXXXX)۔')); return; } flow.phone = v; flow.step = 'city'; say(L(l, 'Shehar:', 'City:', 'شہر:')); return; }
+    if (flow.step === 'city') { flow.city = v; flow.step = 'addr'; say(L(l, 'Poora pata (ghar / gali / area):', 'Full address (house / street / area):', 'مکمل پتہ (گھر / گلی / علاقہ):')); return; }
+    if (flow.step === 'addr') { flow.addr = v; return finishOrder(); }
+    if (flow.step === 'product' || flow.step === 'more') { flow = null; return reply(text); }
+  }
+  function finishOrder() {
+    var l = flow.l, tot = 0;
+    var lines = flow.items.map(function (i) { tot += i[1] * i[2]; return '• ' + i[0] + ' × ' + i[1] + ' = ' + rs(i[1] * i[2]); }).join('\n');
+    var d = new Date(Date.now() + 5 * 3600 * 1000);
+    var id = 'AK-' + String(d.getUTCDate()).padStart(2, '0') + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + Math.floor(1000 + Math.random() * 9000);
+    var msg = '*NEW ORDER ' + id + '* (alkissanfoods.com assistant)\n\n' + lines + '\n*Total: ' + rs(tot) + '* (free delivery, Cash On Delivery)\n\nName: ' + flow.name + '\nPhone: ' + flow.phone + '\nCity: ' + flow.city + '\nAddress: ' + flow.addr + '\n\nPlease confirm my order.';
+    say(L(l, '<b>Aap ka order ' + id + '</b>\n', '<b>Your order ' + id + '</b>\n', '<b>آپ کا آرڈر ' + id + '</b>\n') + esc(lines) + '\n<b>Total: ' + rs(tot) + '</b> · Free delivery · Cash On Delivery\n' + esc(flow.name + ', ' + flow.phone + ', ' + flow.city + ', ' + flow.addr) + '\n\n' +
+      L(l, 'Neeche button dabayein, WhatsApp khulega: wahan <b>Send</b> dabayein. Al Kissan ki team order confirm karegi.', 'Tap the button, WhatsApp opens: press <b>Send</b> there. The Al Kissan team will confirm your order.', 'نیچے بٹن دبائیں، واٹس ایپ کھلے گا: وہاں <b>Send</b> دبائیں۔ الکسان کی ٹیم آرڈر کنفرم کرے گی۔'));
+    acts([{ t: L(l, '✅ Order WhatsApp Par Bhejein', '✅ Send Order On WhatsApp', '✅ آرڈر واٹس ایپ پر بھیجیں'), c: 'wa', run: function () {
+      window.open(wa(msg), '_blank', 'noopener');
+      try { if (window.fbq) fbq('track', 'Lead', { value: tot, currency: 'PKR' }); if (window.gtag) gtag('event', 'generate_lead', { value: tot, currency: 'PKR' }); } catch (e) {}
+      say(L(l, 'Shukriya! 🌾 Al Kissan ka order WhatsApp par tayyar hai. Send dabana na bhoolein.', 'Thank you! 🌾 Your Al Kissan order is ready in WhatsApp. Don\'t forget to press Send.', 'شکریہ! 🌾 الکسان کا آرڈر واٹس ایپ پر تیار ہے۔ Send دبانا نہ بھولیں۔'));
+    } }]);
+    flow = null;
+  }
+
   function reply(raw) {
+    var l = lang(raw);
     var q = ' ' + raw.toLowerCase().replace(/[?!.,،؟]/g, ' ').replace(/\s+/g, ' ') + ' ';
     var greet = has(q, [' hi ', ' hello', ' hey', 'salam', 'aoa', 'assalam', 'السلام', 'سلام']);
     var thanks = has(q, ['thank', 'shukria', 'shukriya', 'شکریہ', 'jazak']);
     var bye = has(q, [' bye', 'allah hafiz', 'khuda hafiz', 'اللہ حافظ']);
 
+    var plain = q.replace(/ (hi|hello|hey|salam|aoa|assalam|o|alaikum|alaykum|walaikum|assalamualaikum|assalamoalaikum|ji|jee|sir|bhai) /g, ' ').replace(/ (hi|hello|hey|salam|aoa|assalam|o|alaikum|alaykum|walaikum|ji|jee|sir|bhai) /g, ' ').replace(/السلام|علیکم|سلام/g, '').trim();
+    if (greet && plain.length < 3) {
+      say(L(l, 'Wa Alaikum Assalam! 🌾 Main <b>Al Kissan Foods Assistant</b> hoon. Al Kissan ke atta, qeemat, sugar ke liye sahi atta, qareebi store, delivery ya order: bataiye kya madad karoon?',
+        'Wa Alaikum Assalam! 🌾 I am the <b>Al Kissan Foods Assistant</b>. Ask me about Al Kissan atta, prices, the right atta for sugar, the nearest store, delivery, or place an order.',
+        'وعلیکم السلام! 🌾 میں <b>الکسان فوڈز اسسٹنٹ</b> ہوں۔ الکسان کے آٹے، قیمت، شوگر کے لیے صحیح آٹا، قریبی سٹور، ڈیلیوری یا آرڈر: بتائیں کیا مدد کروں؟'));
+      acts(MENU); return;
+    }
+    // English or Urdu-script questions go to the AI (it answers in the same language) when it is switched on
+    if (aiOn && l !== 'ro' && !has(q, ['order', 'آرڈر', 'store', 'سٹور', 'دکان'])) { aiAnswer(raw, l); return; }
     // product names first
     var pk = null;
     if (has(q, ['gluten', 'glutin', 'gulten', 'glooten', 'گلوٹن', 'celiac', 'allergy', 'الرجی'])) pk = 'gf';
@@ -198,8 +287,8 @@
       return;
     }
     if (has(q, ['order', 'buy', 'khareed', 'kharid', 'mangwa', 'منگوا', 'خرید', 'آرڈر'])) {
-      say('Order karna asaan hai: neeche button dabayein, WhatsApp par product aur pata bhej dein. Free delivery, Cash On Delivery.');
-      acts([orderBtn('Order On WhatsApp', 'Assalam-o-Alaikum, I want to order Al Kissan atta.'), { t: 'Prices', ask: 'Prices' }]);
+      var pk2 = /2\.5|2 ?1\/2|ڈھائی|dhai/.test(q) ? 'mg25' : (has(q, ['multigrain', 'malti', 'ملٹی', 'sugar free']) ? 'mg5' : has(q, ['gluten', 'گلوٹن']) ? 'gf' : has(q, ['barley', ' jau ', ' jo ', 'جو']) ? 'barley' : null);
+      startOrder(pk2, l);
       return;
     }
     if (has(q, ['ingredient', 'ajza', 'اجزاء', 'grains', 'andar kya', 'kis cheez', 'made of'])) {
@@ -221,16 +310,16 @@
       acts([{ t: 'Call ' + PHONE, href: 'tel:+923004809083', c: 'rd' }, orderBtn('WhatsApp', 'Assalam-o-Alaikum, Al Kissan Foods')]);
       return;
     }
-    if (thanks) { say('Shukriya! Aur kisi cheez mein madad chahiye to poochein.'); return; }
-    if (bye) { say('Allah Hafiz! Al Kissan ke saath sehatmand rahein.'); return; }
-    if (greet) { say('Wa Alaikum Assalam! Main Al Kissan Assistant hoon. Atta, qeemat, stores, delivery ya wholesale: kya jaanna chahenge?'); acts(MENU); return; }
-
-    say('Is sawal ka pakka jawab mere paas nahi. Hamari team WhatsApp par jawab degi: aap ka sawal saath bhej diya jayega.');
-    acts([orderBtn('Ask Our Team On WhatsApp', 'Assalam-o-Alaikum, mera sawal hai: ' + raw), { t: 'Menu', run: function () { acts(MENU); } }]);
+    if (thanks) { say(L(l, 'Shukriya! 🌾 Al Kissan ke saath sehatmand rahein. Aur kisi cheez mein madad chahiye to poochein.', 'Thank you! 🌾 Stay healthy with Al Kissan. Anything else I can help with?', 'شکریہ! 🌾 الکسان کے ساتھ صحت مند رہیں۔ کسی اور چیز میں مدد چاہیے تو پوچھیں۔')); return; }
+    if (bye) { say(L(l, 'Allah Hafiz! Al Kissan ke saath sehatmand rahein.', 'Allah Hafiz! Stay healthy with Al Kissan.', 'اللہ حافظ! الکسان کے ساتھ صحت مند رہیں۔')); return; }
+    if (aiOn) { aiAnswer(raw, l); return; }
+    noAnswer(raw, l);
   }
 
   function ask(text) {
     say(esc(text), 'u');
+    hist.push({ role: 'user', text: text });
+    if (flow && ['qty', 'name', 'phone', 'city', 'addr'].indexOf(flow.step) > -1) { setTimeout(function () { orderStep(text); }, 250); return; }
     var t = document.createElement('div'); t.className = 'aka-typ'; t.textContent = 'typing…'; log.appendChild(t); scroll();
     loadStores().then(function () { setTimeout(function () { t.remove(); reply(text); }, 450); });
   }
@@ -240,7 +329,7 @@
     box.classList.add('open'); btn.style.display = 'none';
     if (!started) {
       started = true; loadStores();
-      say('Assalam-o-Alaikum! 👋 Main <b>Al Kissan Assistant</b> hoon.\nAtta, qeemat, sugar ke liye kaun sa atta, qareebi store, delivery ya wholesale: kuch bhi poochein.');
+      say('Assalam-o-Alaikum! 👋 Main <b>Al Kissan Foods Assistant</b> hoon.\nAl Kissan ke atta, qeemat, sugar ke liye kaun sa atta, qareebi store, delivery, wholesale ya order: Urdu, English ya Roman Urdu mein kuch bhi poochein.');
       acts(MENU);
     }
     setTimeout(function () { input.focus(); }, 200);
@@ -354,8 +443,11 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         if (first) { try { localStorage.setItem(key, '1'); } catch (e) {} }
-        if (!d || !d.today) return;
-        cEl.querySelector('b').textContent = Number(d.today).toLocaleString('en-PK');
+        if (!d || !d.total) return;
+        var n = Number(d.total);
+        cEl.querySelector('b').textContent = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : n.toLocaleString('en-PK');
+        var t = cEl.lastChild; if (t && t.nodeType === 3) t.textContent = ' visitors so far';
+        cEl.title = Number(d.today).toLocaleString('en-PK') + ' visitors today';
         cEl.hidden = false;
       })
       .catch(function () { /* counter stays hidden */ });

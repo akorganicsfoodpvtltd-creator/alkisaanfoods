@@ -57,11 +57,12 @@ a{color:inherit}img{max-width:100%;display:block}
 
 /* --- navy header + navy store strip (white text), menu label, mobile lock --- */
 html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
-.hd{background:linear-gradient(180deg,#1b2a6b,#16235f)!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
-.logo{color:#fff!important}
-.hd .nav a{color:#fff!important}
-.nav a:hover{color:#fff;background:rgba(255,255,255,.12)}
-.menu{background:rgba(255,255,255,.14)!important;width:auto!important;padding:0 14px;gap:0!important;flex-direction:row!important}
+.hd{background:#fff!important;border-bottom:1px solid #e6e8f0!important;box-shadow:0 2px 12px rgba(22,35,95,.06)}
+.logo{color:#16235f!important}
+.hd .nav a{color:#16235f!important}
+.hd a.btn,.hd .nav a.btn{color:#fff!important}
+.nav a:hover{color:#16235f;background:#eef1ff}
+.menu{background:#16235f!important;border-radius:999px!important;width:auto!important;padding:0 14px;gap:0!important;flex-direction:row!important}
 .menu .bars{display:flex;flex-direction:column;gap:5px}
 .menu span{background:#fff!important}
 .menu .ml{margin-left:9px;font:700 14px Inter,sans-serif;color:#fff}
@@ -72,7 +73,7 @@ html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 .bname{bottom:0!important}
 .bname small{margin-top:14px!important}
 .bname span{padding-top:14px}
-@media(max-width:900px){.nav{background:#16235f!important;top:70px}.nav a{border-bottom:1px solid rgba(255,255,255,.12)!important;color:#fff}.menu{margin-left:auto!important;height:44px}}
+@media(max-width:900px){.nav{background:#fff!important;top:70px;box-shadow:0 12px 24px rgba(22,35,95,.12)}.nav a{border-bottom:1px solid #eef0f6!important;color:#16235f}.menu{margin-left:auto!important;height:44px}}
 </style>
 <!-- Google Analytics 4 + Facebook Pixel (same IDs as the rest of the site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G5VFWP8SH"></script>
@@ -113,7 +114,7 @@ html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 @media(max-width:1060px){.nav a{padding:10px 8px;font-size:13.5px}}
 @media(max-width:960px){.nav{display:none;position:absolute;left:0;right:0;top:70px;background:#fff;flex-direction:column;padding:10px 16px 18px;box-shadow:0 20px 40px rgba(27,42,107,.15);margin:0}.nav.open{display:flex}.nav a{padding:14px 12px;font-size:16px;border-bottom:1px solid var(--line)}.nav a.dist{margin:10px 0 0;text-align:center;border-radius:12px}.menu{display:flex}.hd .btn{margin-left:auto}}
 @media(max-width:420px){.logo{font-size:16px}.logo img{width:38px;height:38px}}
-.avail{display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--s1);position:sticky;top:70px;z-index:19}
+.avail{display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--s1);position:relative;z-index:19}
 .avail .lb{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;height:52px;color:var(--navy);background:var(--s1);font-weight:600;font-size:14px;border-right:1px solid var(--line);white-space:nowrap}
 .mq{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .track{display:flex;width:max-content;animation:mq 380s linear infinite}
@@ -270,11 +271,11 @@ html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
 .sh p{color:var(--mut);margin:10px 0 0;max-width:40em}
 .gmq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.gtrack{display:flex;gap:30px;width:max-content;animation:mq 45s linear infinite;padding:8px 0}
+.gtrack{display:flex;gap:30px;width:max-content;animation:mq 45s linear infinite;padding:26px 0 14px}
 .g{display:flex;flex-direction:column;align-items:center;gap:8px;width:140px}
 .g{perspective:700px;cursor:pointer}
-.g img{width:118px;height:118px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold),0 10px 22px rgba(27,42,107,.15);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.g:hover img,.g.on img{transform:rotateY(180deg) scale(1.16) translateZ(10px);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--gold2),0 22px 36px rgba(27,42,107,.3)}
+.g img{width:118px;height:118px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold),0 10px 22px rgba(27,42,107,.15);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.g:hover img,.g.on img{transform:rotateY(-18deg) rotateX(8deg) scale(1.05);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold2),0 0 22px 6px rgba(255,200,60,.75),0 14px 26px rgba(27,42,107,.28)}
 .g:hover b,.g.on b{color:var(--navy)}
 .urh{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .urh .ur{font-size:22px;color:#2f8f3a;margin:0;line-height:1.8}
@@ -412,6 +413,19 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 
 <style>
 .diet{background:var(--s2)}
+.dgq{margin:6px 0 10px;font-weight:700;color:var(--navy)}
+.dgoals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:18px}
+.dgoals button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px;border-radius:14px;border:1.5px solid #e3e0cf;background:#fff;cursor:pointer;text-align:left;font:600 14px Inter,sans-serif;color:var(--navy);transition:.2s}
+.dgoals button small{font-size:12px;color:#2f8f3a}
+.dgoals button:hover{border-color:var(--navy)}
+.dgoals button.on{background:#16235f;border-color:#16235f;color:#fff}.dgoals button.on small{color:var(--gold2)}
+.btn.dp{background:#16235f;color:#fff;padding:0 28px;box-shadow:0 8px 22px rgba(22,35,95,.3)}
+.btn.dp:hover{background:#0c1440}
+.btn.wa2{background:#25d366;color:#fff;padding:0 28px;box-shadow:0 8px 22px rgba(37,211,102,.3)}
+.btn.wa2:hover{background:#1ebe5a}
+.diet .cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.dgoals{grid-template-columns:1fr 1fr}.diet .cta .btn{flex:1 1 100%;width:100%}}
+
 .diet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
 .doc{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 24px 50px rgba(27,42,107,.18)}
 .doc img{width:100%;aspect-ratio:1/1;object-fit:cover}
@@ -431,7 +445,8 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
     <p class="lead" style="margin-bottom:0">Senior Dietitian, M.Phil Clinical Nutrition. Tell us your age, height, weight and goal, and receive a personal plan on WhatsApp.</p>
     <ul><li>Live BMI and daily calorie estimate while you fill the form</li><li>Plans for weight loss, sugar control, gluten allergy and healthy living</li><li>Simple Pakistani meals built around Al Kissan flours</li></ul>
     <div class="fee"><b>Rs 2,000</b><span>One-Time Fee · Meezan Bank</span></div>
-    <div class="cta"><a class="btn p" href="/diet-plan">Make My Diet Plan</a><a class="btn g" href="https://wa.me/923004809083">Ask On WhatsApp</a></div>
+    <p class="dgq">Choose your goal · اپنا مقصد چنیں</p><div class="dgoals" id="dgoals"><button type="button" data-g="sugar"><b>🩺 Sugar / Diabetes</b><small>شوگر</small></button><button type="button" data-g="lose"><b>⚖️ Weight Loss</b><small>وزن کم</small></button><button type="button" data-g="gain"><b>💪 Weight Gain</b><small>وزن زیادہ</small></button><button type="button" data-g="gluten"><b>🌾 Gluten Allergy</b><small>گلوٹن الرجی</small></button><button type="button" data-g="bp"><b>❤️ Blood Pressure</b><small>بلڈ پریشر</small></button><button type="button" data-g="chol"><b>🫀 Cholesterol & Heart</b><small>کولیسٹرول</small></button><button type="button" data-g="thyroid"><b>🦋 Thyroid</b><small>تھائیرائیڈ</small></button></div>
+    <div class="cta"><a class="btn dp" id="dietGo" href="/diet-plan">Make My Diet Plan</a><a class="btn wa2" id="dietWa" href="https://wa.me/923004809083?text=Assalam-o-Alaikum%2C%20I%20want%20an%20Al%20Kissan%20diet%20plan.">Ask On WhatsApp</a></div>
   </div>
 </div></section>
 
@@ -656,6 +671,12 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: redu
   if(document.querySelector('#cities b'))window.__countStores();
 }
 }
+
+/* diet goals: chosen goal goes into the WhatsApp message and the diet plan link */
+document.getElementById('dgoals')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');
+ const sel=[...document.querySelectorAll('#dgoals button.on')];const names=sel.map(x=>x.querySelector('b').textContent.replace(/^\S+\s/,''));
+ document.getElementById('dietWa').href='https://wa.me/923004809083?text='+encodeURIComponent('Assalam-o-Alaikum, I want an Al Kissan diet plan from Dr. Saira Hayat.'+(names.length?' My goal: '+names.join(', ')+'.':''));
+ document.getElementById('dietGo').href='/diet-plan'+(sel.length?'?goal='+sel.map(x=>x.dataset.g).join(','):'')});
 </script>
 <script src="/lp/assistant.js" data-stores="/lp/stores.json" data-logo="/lp/img/logo.webp" defer></script>
 </body>
