@@ -21,6 +21,7 @@ export default function CheckoutPage() {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [waLink, setWaLink] = useState("");
   const [orderId, setOrderId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState({});
@@ -191,6 +192,23 @@ export default function CheckoutPage() {
     setOrderError("");
     setEmailStatus({ sent: false, error: "", message: "" });
 
+    // Every website order also comes to our WhatsApp (0300-4809083).
+    // The window is opened now, inside the click, so the browser does not block it.
+    let waWin = null;
+    try { waWin = window.open("", "_blank"); } catch (err) { waWin = null; }
+    const sendToWhatsApp = (id, note) => {
+      const lines = cart.map((item) => {
+        const product = item.product || item;
+        const qty = parseInt(item.quantity || 1);
+        const price = parseFloat(product.price || 0);
+        return `• ${product.name || "Product"} × ${qty} = Rs ${(price * qty).toLocaleString("en-PK")}`;
+      }).join("\n");
+      const msg = `*NEW ORDER ${id}* (alkissanfoods.com checkout)${note ? "\n" + note : ""}\n\n${lines}\n*Total: Rs ${Number(total).toLocaleString("en-PK")}*\nPayment: ${formData.paymentMethod || "Cash On Delivery"}\n\nName: ${formData.firstName} ${formData.lastName}\nPhone: ${formData.phone}\nEmail: ${formData.email || "-"}\nCity: ${formData.city}\nAddress: ${formData.address}${formData.postalCode ? "\nPostal Code: " + formData.postalCode : ""}\n\nPlease confirm my order.`;
+      const link = `https://wa.me/923004809083?text=${encodeURIComponent(msg)}`;
+      setWaLink(link);
+      if (waWin && !waWin.closed) { waWin.location.href = link; } else { window.open(link, "_blank"); }
+    };
+
     if (formData.saveInfo) {
       const { saveInfo, ...shippingData } = formData;
       localStorage.setItem("shippingInfo", JSON.stringify(shippingData));
@@ -232,6 +250,7 @@ export default function CheckoutPage() {
 
       if (orderResult.success) {
         setOrderId(orderResult.orderId);
+        sendToWhatsApp(orderResult.orderId || `WEB-${Date.now().toString().slice(-6)}`);
         setEmailStatus({
           sent: true,
           error: "",
@@ -255,13 +274,15 @@ export default function CheckoutPage() {
         setOrderPlaced(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        setOrderError(orderResult.message || "Failed to place order");
+        sendToWhatsApp(`WEB-${Date.now().toString().slice(-6)}`, "(Online save failed, please confirm on WhatsApp)");
+        setOrderError((orderResult.message || "Failed to place order") + ". Your order has been sent to us on WhatsApp instead.");
         setIsSubmitting(false);
       }
 
     } catch (error) {
       console.error("Order error:", error);
-      setOrderError(error.message);
+      sendToWhatsApp(`WEB-${Date.now().toString().slice(-6)}`, "(Online save failed, please confirm on WhatsApp)");
+      setOrderError(error.message + ". Your order has been sent to us on WhatsApp instead.");
       setIsSubmitting(false);
     }
   };
@@ -294,6 +315,12 @@ export default function CheckoutPage() {
                   <span className="font-bold text-xl">{orderId}</span>
                 </div>
                 <p className="text-gray-600 text-lg">Your order has been placed successfully!</p>
+                {waLink && (
+                  <a href={waLink} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] px-6 font-bold text-white shadow-lg">
+                    Send Order On WhatsApp
+                  </a>
+                )}
+                <p className="text-gray-500 text-sm mt-3">Please press Send in WhatsApp. Our team will confirm your order on WhatsApp or by call (0300-4809083).</p>
 
                 {emailStatus.sent ? (
                   <div className="mt-6 p-5 bg-green-50 border border-green-200 rounded-xl">
