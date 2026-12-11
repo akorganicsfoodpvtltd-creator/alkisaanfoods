@@ -12,7 +12,7 @@ const nextConfig = {
   },
   // New homepage: static page in public/lp
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/lp/index.html' }] };
+    return { beforeFiles: [{ source: '/', destination: '/lp/index.html' }, { source: '/distribution', destination: '/lp/distribution.html' }] };
   },
   // Aapki existing configuration yahan rahegi
   // reactStrictMode: true,
