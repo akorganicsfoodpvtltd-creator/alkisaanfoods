@@ -28,3 +28,12 @@ body {
 html {
   background: #ffffff;
 }
+
+/* home-page header/footer placeholders until /lp/chrome.js draws them */
+ak-top{display:block;min-height:40px;background:#1b2a6b}
+ak-header{display:block;min-height:70px;background:#fff;position:sticky;top:0;z-index:50}
+ak-strip{display:block;min-height:52px;background:#16235f}
+ak-footer{display:block}
+@media(max-width:600px){ak-strip{min-height:46px}}
+html,body{overflow-x:clip;max-width:100%}
+:root{color-scheme:only light}

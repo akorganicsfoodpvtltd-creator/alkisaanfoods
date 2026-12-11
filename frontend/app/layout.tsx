@@ -2,10 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import TopHeader from "@/components/TopHeader";
-import MainHeader from "@/components/MainHeader";
-import HeadlineTicker from "@/components/HeadlineTicker";
-import FooterSection from "@/components/FooterSection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -91,11 +87,11 @@ export default function RootLayout({
           `}
         </Script>
 
-        <TopHeader />
-        <MainHeader />
-        <HeadlineTicker />
+        {/* Same header, store strip and footer as the home page (public/lp/chrome.js) */}
+        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: "<ak-top></ak-top><ak-header></ak-header><ak-strip></ak-strip>" }} />
         {children}
-        <FooterSection />
+        <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: "<ak-footer></ak-footer>" }} />
+        <Script src="/lp/chrome.js" strategy="afterInteractive" />
         {/* Al Kissan Assistant + WhatsApp order form (same as homepage) */}
         <Script src="/lp/assistant.js" data-stores="/lp/stores.json" data-logo="/lp/img/logo.webp" strategy="afterInteractive" />
 
