@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FaWhatsapp, FaCopy, FaCheck, FaLeaf, FaUserMd, FaClipboardList, FaUniversity } from "react-icons/fa";
 
@@ -19,10 +19,13 @@ const VIDEOS = [
 ];
 
 const GOALS = [
-  { v: "lose", en: "Lose weight", ur: "وزن کم کرنا" },
-  { v: "maintain", en: "Stay healthy", ur: "صحت مند رہنا" },
-  { v: "gain", en: "Gain weight", ur: "وزن بڑھانا" },
-  { v: "sugar", en: "Control sugar", ur: "شوگر کنٹرول" },
+  { v: "sugar", en: "Sugar / Diabetes", ur: "شوگر کنٹرول" },
+  { v: "lose", en: "Weight loss", ur: "وزن کم کرنا" },
+  { v: "gain", en: "Weight gain", ur: "وزن بڑھانا" },
+  { v: "gluten", en: "Gluten allergy", ur: "گلوٹن الرجی" },
+  { v: "bp", en: "Blood pressure", ur: "بلڈ پریشر" },
+  { v: "chol", en: "Cholesterol & heart", ur: "کولیسٹرول / دل" },
+  { v: "thyroid", en: "Thyroid", ur: "تھائیرائیڈ" },
 ];
 const CONDITIONS = ["Diabetes / Sugar", "Blood pressure", "Cholesterol", "Thyroid", "Gluten / wheat allergy", "Pregnancy / feeding"];
 const ACTIVITY = [
@@ -44,6 +47,10 @@ export default function DietPlanPage() {
     name: "", phone: "", email: "", age: "", gender: "female",
     ft: "", inch: "", weight: "", activity: 1.2, goal: "lose", conditions: [], notes: "",
   });
+  useEffect(() => {
+    const g = new URLSearchParams(window.location.search).get("goal");
+    if (g) { const first = g.split(",")[0]; if (GOALS.some((x) => x.v === first)) setF((o) => ({ ...o, goal: first, conditions: first === "gluten" ? [...o.conditions, "Gluten / wheat allergy"] : o.conditions })); }
+  }, []);
   const [step, setStep] = useState(1);
   const [txn, setTxn] = useState("");
   const [payer, setPayer] = useState("");
@@ -62,9 +69,9 @@ export default function DietPlanPage() {
     const bmi = w / (h / 100) ** 2;
     const bmr = 10 * w + 6.25 * h - 5 * a + (f.gender === "male" ? 5 : -161);
     let kcal = bmr * Number(f.activity);
-    if (f.goal === "lose" || f.goal === "sugar") kcal -= 400;
+    if (["lose", "sugar", "chol"].includes(f.goal)) kcal -= 400;
     if (f.goal === "gain") kcal += 300;
-    const gluten = f.conditions.includes("Gluten / wheat allergy");
+    const gluten = f.goal === "gluten" || f.conditions.includes("Gluten / wheat allergy");
     const flour = gluten
       ? "Al Kissan Gluten Free Flour"
       : f.goal === "sugar" || f.conditions.includes("Diabetes / Sugar")
