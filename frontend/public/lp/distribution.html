@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Become An Al Kissan Distributor | Wholesale Atta In Every City Of Pakistan</title>
 <meta name="description" content="Distribute Al Kissan Multigrain, Gluten Free and Barley flour in your city. Wholesale rates, simple agreement, support from AK Organics Food Pvt. Ltd.">
@@ -9,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:only light}html,body{forced-color-adjust:none}
+
 :root{--ink:#14183a;--mut:#596079;--navy:#1b2a6b;--navy2:#111c4e;--gold:#f2b91f;--gold2:#ffd65a;--lg:#7cc576;--line:#e3e8ef;--green:#25a557;--s1:#f3f8f1;--s2:#fff8e1;--red:#c8102e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;background:#fff;overflow-x:clip}
@@ -121,6 +125,10 @@ form .btn{grid-column:1/-1;width:100%}
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
 </style>
+<!-- Google Analytics 4 + Facebook Pixel (same IDs as the rest of the site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8G5VFWP8SH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-8G5VFWP8SH');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1886819212100847');fbq('track','PageView');</script>
 </head>
 <body>
 <header class="hd"><div class="wrap">
@@ -239,6 +247,7 @@ document.getElementById('printBtn').addEventListener('click',()=>window.print())
 df.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(df);
   const lines=R.map(([n,r,k])=>`${n}: ${f.get(k)} bags × Rs ${r}`).join('\n');
   const t=`*AL KISSAN DISTRIBUTION AGREEMENT FORM*\n\nName: ${f.get('name')}\nCNIC: ${f.get('cnic')}\nBusiness: ${f.get('biz')}\nNTN/STRN: ${f.get('ntn')||'-'}\nAddress: ${f.get('addr')}\nCity: ${f.get('city')}\nAreas: ${f.get('area')||'-'}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')||'-'}\nType: ${f.get('type')}\nShops supplied: ${f.get('shops')}\n\n*First order*\n${lines}\nTotal: Rs ${tot().toLocaleString('en-PK')}\n\nI have read and agree to the Al Kissan distribution agreement terms (minimum 10 bags of each product, delivery by NCS Cargo, payment to Meezan Bank on booking slip).`;
+  try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead',{form:'distribution'})}catch(e){}
   window.open('https://wa.me/923004809083?text='+encodeURIComponent(t),'_blank')});
 const io=new IntersectionObserver(es=>es.forEach((x,i)=>{if(x.isIntersecting){setTimeout(()=>x.target.classList.add('in'),i*90);io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));

@@ -36,7 +36,7 @@
 
   /* ---------- styles ---------- */
   var css = '' +
-    '.aka-btn{position:fixed;right:18px;bottom:90px;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:0;border-radius:999px;background:linear-gradient(135deg,#1b2a6b,#2b3f9a);color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(27,42,107,.35)}' +
+    '.aka,.aka-btn,.ako{color-scheme:light only}.aka-btn{position:fixed;right:18px;bottom:90px;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:0;border-radius:999px;background:linear-gradient(135deg,#1b2a6b,#2b3f9a);color:#fff;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(27,42,107,.35)}' +
     '.aka-btn img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}' +
     '.aka-btn .dot{position:absolute;left:38px;top:8px;width:11px;height:11px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 2px #1b2a6b}' +
     '.aka-btn:hover{transform:translateY(-2px)}' +
@@ -309,6 +309,7 @@
         'Name: ' + f('n') + '\nPhone: ' + f('ph') + '\nCity: ' + f('c') + '\nAddress: ' + f('a') + (f('nt') ? '\nNote: ' + f('nt') : '') +
         '\n\nPlease confirm my order.';
       window.open(wa(msg), '_blank');
+      try { if (window.fbq) fbq('track', 'Lead', { value: t, currency: 'PKR' }); if (window.gtag) gtag('event', 'generate_lead', { value: t, currency: 'PKR' }); } catch (e) {}
       ov.querySelector('.ako-c').innerHTML = '<button class="ako-x" type="button" aria-label="Close">×</button><div class="ako-ok"><div class="tick">✓</div><h3>Order Ready On WhatsApp</h3>' +
         '<p>Your order number is <code>' + id + '</code></p><p>WhatsApp has opened with your order. Please press <b>Send</b> there. Our team will confirm your order on WhatsApp or by call.</p>' +
         '<p>WhatsApp did not open? <a href="' + wa(msg) + '" target="_blank" rel="noopener" style="color:#c8102e;font-weight:700">Tap here</a> or call ' + PHONE + '.</p></div>';
@@ -333,6 +334,15 @@
     orderForm(k);
   }, true);
   window.AKOrder = orderForm;
+
+  // Links that leave the website (WhatsApp, Facebook, Instagram...) open in a new tab, so the customer keeps the site open
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    var a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (!a || a.target || a.hostname === location.hostname) return;
+    e.preventDefault();
+    window.open(a.href, '_blank', 'noopener');
+  });
 
   /* ---------- daily visitor counter (real visits, counted once per browser per day) ---------- */
   var cEl = document.getElementById('visits');
