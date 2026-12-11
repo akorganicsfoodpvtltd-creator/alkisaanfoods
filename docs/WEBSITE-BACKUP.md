@@ -37,9 +37,9 @@ All other old pages (`/stores`, `/products`, `/diet-plan`, `/checkout`, admin) a
 3. **"Available At" store strip**: slowly moving row of all 92 partner stores with their logos, plus a red **Find Nearest Store** button.
 4. **Hero**
    - Background: blurred wheat-field/farm photo (`img/farm-bg.webp`) under a dark blue layer. No video, no light beam, no shadow or reflection behind the product.
-   - Heading "Pure Grains. Soft Rotis. Real Health." + hook line about the 9-grain sugar-free atta.
-   - Product display: the stand photos (`stand/*.webp`) change one by one with a soft fade. The pack turns slowly in 3D (about ±11°); on a laptop it also tilts toward the mouse. Name in big white capitals (e.g. MULTIGRAIN ATTA) with a gold weight pill.
-   - Size buttons (Multigrain 5 KG, 2.5 KG, Gluten Free 2 KG, Barley 1 KG, Corn 2 KG Soon, Chakki 5 KG Soon), the price, **Order Now · Free Delivery** (WhatsApp) and red **Find Nearest Store**.
+   - Left side (kept short): heading "Pure Grains. Soft Rotis. Real Health.", the line **"Pakistan's First Sugar Free Multigrain Atta"**, and two buttons: **Order Now · Free Delivery** (WhatsApp) and red **Find Nearest Store**.
+   - Right side: big HD product display (`stand-hd/*.webp`, about 1670px wide, made from the 5000px pack artwork). Products change one by one with a soft fade; the dots on top can be tapped to choose a product. The pack turns slowly in 3D (about ±11°); on a laptop it also tilts toward the mouse.
+   - Under the product: its name in big white capitals (e.g. MULTIGRAIN ATTA) and a gold pill with size and price (e.g. 5 KG · Rs 2,450, or Coming Soon).
 5. **Why order** row: Free Delivery · Cash On Delivery · 14-Day Guarantee · Halal & ISO.
 6. **Nine Natural Grains**: heading + Urdu "قدرتی اجزاء، صحت مند زندگی", moving grain circles that turn in 3D.
 7. **Shop Al Kissan Flours**: 6 product cards (stand photo, size, Urdu name, ingredients, 3 benefits, "See All Benefits" popup with the forest photo, price, Order Now). Corn and Chakki have a red **Coming Soon** badge. Then the Corn "Coming Soon" banner and the kitchen line-up video banner.
@@ -59,20 +59,20 @@ All other old pages (`/stores`, `/products`, `/diet-plan`, `/checkout`, admin) a
 
 - **Wholesale rates only** (retail/online rates are different and are NOT shown here):
 
-| Product | Wholesale rate |
-|---|---|
-| Multigrain (Sugar Free Atta) 5 KG | Rs 1,600 |
-| Multigrain (Sugar Free Atta) 2.5 KG | Rs 850 |
-| Gluten Free (without wheat and barley) 2 KG | Rs 950 |
-| Barley 1 KG | Rs 330 |
+| Product | Wholesale rate | Minimum order |
+|---|---|---|
+| Multigrain (Sugar Free Atta) 5 KG | Rs 1,600 | 5 bags |
+| Multigrain (Sugar Free Atta) 2.5 KG | Rs 850 | 10 bags |
+| Gluten Free (without wheat and barley) 2 KG | Rs 950 | 5 bags |
+| Barley 1 KG | Rs 330 | 10 bags |
 
 - **Agreement terms**
-  1. Minimum order: **10 bags of each product**.
+  1. Minimum order per product: **Multigrain 5 KG 5 bags, Multigrain 2.5 KG 10 bags, Gluten Free 2 KG 5 bags, Barley 1 KG 10 bags**. Orders below this are not accepted.
   2. Delivery by **NCS Cargo**; booking cost paid by the company.
   3. Payment immediately after the booking slip is shared, to **Meezan Bank, AK Organics Food Pvt. Ltd, IBAN PK21MEZN0002920108975414**.
   4. Company is responsible **only** for bags torn in transit and expired bags.
   5. Distributor responsibilities, territory, 1-year term with 30 days notice, signatures.
-- **Form**: name, CNIC, business, NTN, address, city, area, phone, email, type, shops, quantities (min 10 each), agree box. The total is calculated live. "Send Form On WhatsApp" sends everything to 0300-4809083. There is also a Call button and "Print / Save As PDF".
+- **Form**: name, CNIC, business, NTN, address, city, area, phone, email, type, shops, 4 boxes showing the minimum order of each product, quantities (the form will not send below the minimum), agree box. The total is calculated live. "Send Form On WhatsApp" sends everything to 0300-4809083. There is also a Call button and "Print / Save As PDF".
 
 ## 5. Retail prices shown on the homepage
 
@@ -93,7 +93,8 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 | `index.html` | Homepage (all text, styles and scripts in one file) |
 | `distribution.html` | Wholesale & Distribution page |
 | `stores.json` | All 92 partner stores: name, city, address, map location, logo link |
-| `stand/` | Product photos on the wooden stand (hero + product cards). Edges cleaned so no white outline |
+| `stand-hd/` | HD product-on-stand photos for the hero (about 1670px) |
+| `stand/` | Product-on-stand photos for the product cards (900px). Edges cleaned so no white outline |
 | `forest/` | Forest promo photos used in the "See All Benefits" popup |
 | `png/` | Front pack photos (wholesale rate table) |
 | `grain/` | The 9 grain circle photos |
@@ -118,6 +119,8 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 | 11 Dec 2026 | Farm background in hero, centred stand photos, big white product names |
 | 11 Dec 2026 | Stand photo edges cleaned (no white outline); light beam, glow, dust and shadow behind product removed; slow 3D turn added |
 | 11 Dec 2026 | "Where To Buy" changed back to **Find Nearest Store** (red); Wholesale & Distribution button made **green** |
+| 11 Dec 2026 | Hero redesigned: less text, much bigger HD product, "Pakistan's First Sugar Free Multigrain Atta", name + size + price shown with each product, size buttons removed |
+| 11 Dec 2026 | Wholesale page: minimum order per product (5 KG 5 bags, 2.5 KG 10, Gluten Free 5, Barley 10) in the rate table, terms and form |
 | 11 Dec 2026 | Lighter shade behind certificate logos; location strip: heading + button on one line, "Allow location" line below; YouTube card fallback; smaller Urdu line on mobile |
 
 ## 9. Safety notes
