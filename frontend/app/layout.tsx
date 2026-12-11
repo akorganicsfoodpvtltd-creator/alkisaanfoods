@@ -6,7 +6,6 @@ import TopHeader from "@/components/TopHeader";
 import MainHeader from "@/components/MainHeader";
 import HeadlineTicker from "@/components/HeadlineTicker";
 import FooterSection from "@/components/FooterSection";
-import Chatbot from "@/components/FloatingChatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,7 +96,8 @@ export default function RootLayout({
         <HeadlineTicker />
         {children}
         <FooterSection />
-        <Chatbot />
+        {/* Al Kissan Assistant + WhatsApp order form (same as homepage) */}
+        <Script src="/lp/assistant.js" data-stores="/lp/stores.json" data-logo="/lp/img/logo.webp" strategy="afterInteractive" />
 
       </body>
     </html>
