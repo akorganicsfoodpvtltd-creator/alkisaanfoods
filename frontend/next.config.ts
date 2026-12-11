@@ -10,6 +10,10 @@ const nextConfig = {
       },
     ],
   },
+  // New homepage: static page in public/lp
+  async rewrites() {
+    return { beforeFiles: [{ source: '/', destination: '/lp/index.html' }] };
+  },
   // Aapki existing configuration yahan rahegi
   // reactStrictMode: true,
   // swcMinify: true,
