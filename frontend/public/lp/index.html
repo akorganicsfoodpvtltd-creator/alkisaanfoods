@@ -66,7 +66,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .nav a{padding:10px 11px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
 .nav a:hover{color:var(--navy);background:var(--s1)}
 .hd .btn{min-height:42px;padding:0 18px}
-.nav a.dist{background:linear-gradient(180deg,#ef3340,#c8102e);color:#fff;margin-left:8px;padding:10px 16px;border-radius:999px}.nav a.dist:hover{background:var(--navy);color:#fff}
+.nav a.dist{background:linear-gradient(180deg,#22a447,#147a33);color:#fff;margin-left:8px;padding:10px 16px;border-radius:999px}.nav a.dist:hover{background:var(--navy);color:#fff}
 .wafab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:waP 2.4s ease-in-out infinite}
 .wafab svg{width:32px;height:32px;fill:#fff}
 .wafab::after{content:attr(data-tip);position:absolute;right:70px;white-space:nowrap;background:#fff;color:var(--ink);font:600 13px Inter;padding:8px 12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.15);opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
@@ -99,14 +99,14 @@ a{color:inherit}img{max-width:100%;display:block}
 <div class="avail" aria-label="Stores that sell Al Kissan">
   <div class="lb"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16l1 5a3 3 0 0 1-5 2 3 3 0 0 1-4 0 3 3 0 0 1-4 0 3 3 0 0 1-5-2zm1 9h14v7H5z"/></svg><span>Available At</span></div>
   <div class="mq"><div class="track" id="storeTrack"></div></div>
-  <a class="btn r" href="#stores">Where To Buy</a>
+  <a class="btn r" href="#stores">Find Nearest Store</a>
 </div>
 
 <style>
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(60% 75% at 72% 42%,#2a3f92 0%,#15215c 42%,#080d2a 100%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,transparent,rgba(5,8,28,.55));pointer-events:none}
 .herobg{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:50% 60%;filter:blur(4px) saturate(1.1);opacity:.9;transform:scale(1.04)}
-.heroveil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,17,58,.92) 0%,rgba(20,33,96,.8) 40%,rgba(27,42,107,.5) 72%,rgba(27,42,107,.38) 100%)}
+.heroveil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,17,58,.92) 0%,rgba(20,33,96,.8) 40%,rgba(22,35,98,.72) 72%,rgba(22,35,98,.72) 100%)}
 .hero .wrap{z-index:1}
 .hero canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:calc(100svh - 160px);padding-block:clamp(24px,5vh,56px) clamp(40px,7vh,72px)}
@@ -186,7 +186,7 @@ a{color:inherit}img{max-width:100%;display:block}
 </style>
 <section class="hero" id="top">
   <img class="herobg" src="/lp/img/farm-bg.webp" alt="" aria-hidden="true"><div class="heroveil" aria-hidden="true"></div>
-  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  
   <div class="wrap">
     <div class="copy">
       <h1>Pure Grains.<br><span class="gr">Soft Rotis.</span><br><em>Real Health.</em></h1>
@@ -194,11 +194,11 @@ a{color:inherit}img{max-width:100%;display:block}
       <p class="lead">Multigrain, Gluten Free and Barley flour by AK Organics Food. Free delivery all over Pakistan, cash on delivery, or buy it at 92 partner stores across Pakistan.</p>
       <div class="info" aria-live="polite"><b id="pPrice">Rs 2,450</b><span id="pName">Multigrain Flour · 5 KG</span></div>
       <ul class="pick" id="pick" aria-label="Choose a flour"></ul>
-      <div class="cta"><a class="btn y" id="orderBtn" href="https://wa.me/923004809083">Order Now · Free Delivery</a><a class="btn r" href="#stores">Where To Buy</a></div>
+      <div class="cta"><a class="btn y" id="orderBtn" href="https://wa.me/923004809083">Order Now · Free Delivery</a><a class="btn r" href="#stores">Find Nearest Store</a></div>
     </div>
     <div class="stage" id="stage">
-      <div class="floor"></div>
-      <div class="bag3" id="bag3"><div class="spin"><img id="ph" src="/lp/stand/mg5.webp" alt="Al Kissan Multigrain Flour 5 KG pack"><i class="shine" id="shine" aria-hidden="true"></i></div></div><canvas id="morph" aria-hidden="true"></canvas>
+      
+      <div class="bag3" id="bag3"><div class="spin"><img id="ph" src="/lp/stand/mg5.webp" alt="Al Kissan Multigrain Flour 5 KG pack"></div></div><canvas id="morph" aria-hidden="true"></canvas>
       <div class="bname" id="bname" aria-live="polite"></div><div class="dots" id="dots"></div>
     </div>
   </div>
@@ -277,7 +277,7 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="shop" style="background:var(--s2)"><div class="wrap">
-  <div class="sh"><div><p class="kick">The range</p><h2>Shop Al Kissan Flours</h2><p>Every pack is milled from whole natural grains. Prices include free delivery anywhere in Pakistan.</p></div><a class="btn r" href="#stores">Where To Buy</a></div>
+  <div class="sh"><div><p class="kick">The range</p><h2>Shop Al Kissan Flours</h2><p>Every pack is milled from whole natural grains. Prices include free delivery anywhere in Pakistan.</p></div><a class="btn r" href="#stores">Find Nearest Store</a></div>
   <div class="grid" id="grid"></div>
   <a class="cornsoon" href="https://wa.me/923004809083?text=Assalam-o-Alaikum%2C%20please%20tell%20me%20when%20Al%20Kissan%20Corn%20Flour%20is%20available."><img src="/lp/img/corn-soon.webp" alt="Al Kissan Corn Flour, coming soon" loading="lazy"><span class="btn r">Notify Me On WhatsApp</span></a>
   <dialog class="pd" id="pd"><button class="x" type="button" aria-label="Close" onclick="this.closest('dialog').close()">×</button><div class="in" id="pdIn"></div></dialog>
@@ -292,8 +292,8 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 .cf:hover .fl{transform:rotateY(18deg) rotateX(8deg) translateZ(14px)}
 .cf.on .fl,.cf:focus-visible .fl{transform:rotateY(180deg)}
 .cf .fr,.cf .bk{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:14px}
-.cf .fr{background:linear-gradient(160deg,#ffffff 0%,#f4f7ff 100%);border:1px solid #e6ebf7;box-shadow:0 1px 0 #fff inset,0 -6px 14px rgba(27,42,107,.05) inset,0 14px 0 -8px #dfe5f4,0 22px 34px rgba(27,42,107,.14)}
-.cf .fr img,.cf .fr svg{filter:drop-shadow(0 8px 10px rgba(27,42,107,.18));transition:transform .5s}
+.cf .fr{background:linear-gradient(160deg,#ffffff 0%,#f4f7ff 100%);border:1px solid #e6ebf7;box-shadow:0 1px 0 #fff inset,0 6px 0 -3px #e8ecf7,0 10px 18px rgba(27,42,107,.06)}
+.cf .fr img,.cf .fr svg{filter:drop-shadow(0 3px 4px rgba(27,42,107,.08));transition:transform .5s}
 .cf:hover .fr img,.cf:hover .fr svg{transform:translateZ(30px) scale(1.06)}
 .cf .fl{animation:cfFloat 5s ease-in-out infinite}.cf:nth-child(2n) .fl{animation-delay:-1.2s}.cf:nth-child(3n) .fl{animation-delay:-2.5s}
 @keyframes cfFloat{50%{translate:0 -6px}}
@@ -306,7 +306,7 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 .natsvg{width:118px;height:118px}
 .certs .hint{color:var(--mut);font-size:14px;margin:6px 0 0}
 </style>
-<section class="promo" aria-label="Al Kissan family of flours"><div class="wrap"><a href="#stores" class="pb"><video src="/lp/video/lineup.mp4" poster="/lp/video/lineup.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Al Kissan family of flours"></video><span class="btn r">Where To Buy Near You</span></a></div></section>
+<section class="promo" aria-label="Al Kissan family of flours"><div class="wrap"><a href="#stores" class="pb"><video src="/lp/video/lineup.mp4" poster="/lp/video/lineup.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Al Kissan family of flours"></video><span class="btn r">Find Nearest Store</span></a></div></section>
 <style>.promo{background:var(--s2);padding:0 0 clamp(40px,6vw,80px)}.pb{position:relative;display:block;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(27,42,107,.2)}.pb video{display:block;width:100%;aspect-ratio:16/8.8;object-fit:cover}.pb .btn{position:absolute;right:24px;bottom:24px}@media(max-width:600px){.pb .btn{right:12px;bottom:12px;font-size:13px;min-height:40px;padding:0 14px}}</style>
 <section class="band certs" id="certs" aria-label="Certifications"><div class="wrap">
   <div class="sh"><div><p class="kick">Trusted And Tested</p><h2>Licensed And Certified</h2><p class="hint">Tap any badge to turn it over and read what it means.</p></div></div>
@@ -341,21 +341,22 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 .cities span{font-weight:600;line-height:1.25}
 .cities .hide{display:none}
 .allc{margin-top:12px;width:100%}
-.loc{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy),#2c4196);color:#fff;border-radius:22px;padding:18px 22px;margin-bottom:28px;box-shadow:0 18px 40px rgba(27,42,107,.2)}
-.loc p{margin:0;color:#d3daf5}.loc b{display:block;color:#fff;font:800 19px Montserrat}
+.loc{display:block;background:linear-gradient(120deg,var(--navy),#2c4196);color:#fff;border-radius:22px;padding:18px 22px;margin-bottom:28px;box-shadow:0 18px 40px rgba(27,42,107,.2)}
+.loc p{margin:12px 0 0;color:#d3daf5;font-size:15px}.locrow{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}.loc b{display:block;color:#fff;font:800 19px Montserrat}
 #locBtn{min-height:54px;font-size:16px;position:relative}
 #locBtn::after{content:'';position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(239,51,64,.7);animation:ping 1.8s ease-out infinite}
 @keyframes ping{to{inset:-14px;opacity:0}}
 .h2u{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 .h2u .ur{font-size:24px;color:#2f8f3a;margin:0;line-height:1.8}
+@media(max-width:700px){.h2u .ur{font-size:18px;line-height:1.6;width:100%;text-align:left}}
 .list li{animation:rise .45s both;animation-delay:calc(var(--i,0)*35ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .near{margin-top:14px;color:var(--mut)}
 @media(max-width:860px){.finder{grid-template-columns:1fr}}
 </style>
 <section class="band" id="stores" style="background:var(--s1)"><div class="wrap">
-  <div class="loc"><div><b>Find A Store Near You That Sells Al Kissan Flour</b><p>Allow location and the closest partner stores, pharmacies and cash &amp; carries that stock Al Kissan come to the top, with directions.</p></div><button class="btn r" id="locBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find Al Kissan Flour Near Me</button></div>
-  <div class="sh"><div><div class="h2u"><h2>Where To Buy Al Kissan Flour</h2><p class="ur">اپنے قریب الکسان آٹا یہاں سے خریدیں</p></div><p>Al Kissan flours are available at <span id="nStores">92</span> partner stores, pharmacies and cash &amp; carries in <span id="nCities">19</span> cities. Tap a city to see where to buy.</p></div></div>
+  <div class="loc"><div class="locrow"><b>Find A Store Near You That Sells Al Kissan Flour</b><button class="btn r" id="locBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Find Al Kissan Flour Near Me</button></div><p>Allow location and the closest partner stores, pharmacies and cash &amp; carries that stock Al Kissan come to the top, with directions.</p></div>
+  <div class="sh"><div><div class="h2u"><h2>Find Nearest Store That Sells Al Kissan Flour</h2><p class="ur">اپنے قریب الکسان آٹا یہاں سے خریدیں</p></div><p>Al Kissan flours are available at <span id="nStores">92</span> partner stores, pharmacies and cash &amp; carries in <span id="nCities">19</span> cities. Tap a city to see where to buy.</p></div></div>
   <div class="chips" id="chips" aria-label="Filter by city"></div>
   <div class="finder">
     <div class="panel"><label for="q" class="cnt" style="display:block;margin:0 4px 8px">Search Store, Area Or City</label><input id="q" type="search" placeholder="e.g. Risen, DHA, Faisalabad"><p class="cnt" id="cnt"></p><ul class="list" id="list"></ul></div>
@@ -400,7 +401,7 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 .vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .vid{display:block;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(27,42,107,.08);transition:transform .3s,box-shadow .3s}
 .vid:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--navy),0 22px 44px rgba(27,42,107,.16)}
-.vid .th{position:relative;aspect-ratio:16/9;background:#000}
+.vid .th{position:relative;display:block;aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#2c4196,#0e1640)}
 .vid .th img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .vid:hover .th img{transform:scale(1.05)}
 .vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:50px;border-radius:14px;background:#e62117;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -431,7 +432,7 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
     <figure class="film wide"><video src="/lp/video/farm.mp4" poster="/lp/video/poster.webp" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>From The Farm To Your Roti</b><span>Our wheat fields, our mill, our packing, and the truck to your city.</span></figcaption></figure>
     <figure class="film tall"><video src="/lp/video/sugar.mp4" poster="/lp/video/sugar.jpg" controls playsinline preload="none"></video><figcaption><b>Abba Ji's Sugar Test</b><span>Watch with sound</span></figcaption></figure>
   </div>
-  <div class="vids"><a class="vid" href="https://www.youtube.com/watch?v=Fc-TfW6UlLc" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/Fc-TfW6UlLc/hqdefault.jpg" alt="Al Kissan Multigrain Flour video" loading="lazy"><span class="pl"></span></span><span class="tx"><img src="/lp/img/logo.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Watch on YouTube · Al Kissan Foods</small></span></span></a><a class="vid" href="https://www.youtube.com/watch?v=2t-Zy4bw8Xw" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/2t-Zy4bw8Xw/hqdefault.jpg" alt="Al Kissan Gluten Free Flour video" loading="lazy"><span class="pl"></span></span><span class="tx"><img src="/lp/img/logo.webp" alt=""><span><b>Al Kissan Gluten Free Flour</b><small>Watch on YouTube · Al Kissan Foods</small></span></span></a></div>
+  <div class="vids"><a class="vid" href="https://www.youtube.com/watch?v=Fc-TfW6UlLc" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/Fc-TfW6UlLc/hqdefault.jpg" alt="Al Kissan Multigrain Flour video" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pl"></span></span><span class="tx"><img src="/lp/img/logo.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Watch on YouTube · Al Kissan Foods</small></span></span></a><a class="vid" href="https://www.youtube.com/watch?v=2t-Zy4bw8Xw" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/2t-Zy4bw8Xw/hqdefault.jpg" alt="Al Kissan Gluten Free Flour video" loading="lazy" onerror="this.style.visibility='hidden'"><span class="pl"></span></span><span class="tx"><img src="/lp/img/logo.webp" alt=""><span><b>Al Kissan Gluten Free Flour</b><small>Watch on YouTube · Al Kissan Foods</small></span></span></a></div>
 </div></section>
 <section class="band ab" id="about"><div class="wrap">
   <div class="sh"><div><p class="kick">About Us</p><h2>From The Farm To Your Roti</h2><p>Al Kissan Foods, by AK Organics Food Pvt. Ltd, makes pure, natural and high-quality flour in Pakistan. We specialise in Multigrain, Gluten Free and Barley flour, and look after nutrition, safety and quality from farm to table.</p></div></div>
@@ -526,13 +527,6 @@ BAGS.forEach(b=>{const im=new Image();im.src=`/lp/stand/${b.k}.webp`;IMG[b.k]=im
 const stage=$('stage'),bag=$('bag3');
 if(matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(!busy)bag.style.transform=`rotateY(${x*12}deg) rotateX(${-y*7}deg)`});
   stage.addEventListener('pointerleave',()=>{bag.style.transform=''})}
-
-/* flour dust drifting in the light */
-const cv=$('dust'),cx=cv.getContext('2d');let P=[],W=0,H=0;
-function fit(){W=cv.width=cv.clientWidth*devicePixelRatio;H=cv.height=cv.clientHeight*devicePixelRatio;P=Array.from({length:Math.round(W*H/26000)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*devicePixelRatio,v:Math.random()*.25+.05,a:Math.random()*.5+.15,d:Math.random()*Math.PI*2}))}
-const roD=new ResizeObserver(fit);roD.observe(cv);fit();
-(function dust(){cx.clearRect(0,0,W,H);for(const p of P){if(!calm){p.y-=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.25}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
-  cx.globalAlpha=p.a;cx.fillStyle='#ffe08a';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!calm)requestAnimationFrame(dust)})();
 
 /* grains strip */
 const GR=[['wheat','Wheat','گندم'],['corn','Corn','مکئی'],['moringa','Moringa','مورنگا'],['quinoa','Quinoa','قنواہ'],['flaxseed','Flaxseed','السی'],['sorghum','Sorghum','جوار'],['millet','Millet','باجرا'],['barley','Barley','جو'],['blackchickpeas','Black Chickpeas','کالے چنے']];
