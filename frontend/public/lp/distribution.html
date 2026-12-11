@@ -62,6 +62,16 @@ a{color:inherit}img{max-width:100%;display:block}
 .rt td.w{font:800 22px Montserrat;color:var(--red);white-space:nowrap}
 .rt td.w small{display:block;font:500 12px Inter;color:var(--mut)}
 .note{color:var(--mut);font-size:14px;margin-top:14px}
+.rt td.mo{font:800 16px Montserrat;color:var(--navy);white-space:nowrap}
+.minord{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid var(--gold2,#ffd65a);border-radius:18px;padding:16px}
+.minord>b{display:block;font:800 17px Montserrat;color:var(--navy);margin-bottom:12px}
+.minord .mb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.minord .mb span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border-radius:14px;padding:12px 8px;box-shadow:0 0 0 1px var(--line),0 6px 14px rgba(27,42,107,.06)}
+.minord .mb img{width:44px;height:52px;object-fit:contain}
+.minord .mb em{font-style:normal;font-size:13px;color:var(--mut)}
+.minord .mb strong{font:900 20px Montserrat;color:var(--red)}
+.minord p{margin:12px 0 0;font-size:13px;color:var(--navy);font-weight:600}
+@media(max-width:640px){.minord .mb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.rt th:nth-child(2),.rt td:nth-child(2){display:none}.rt td,.rt th{padding:12px}.rt td.p img{width:42px;height:50px}.rt td.w{font-size:18px}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
 .steps div{position:relative;padding:22px 20px 20px;border-radius:20px;background:var(--s1)}
@@ -147,15 +157,15 @@ form .btn{grid-column:1/-1;width:100%}
   <p class="kick">Wholesale Rate List</p>
   <h2>Distributor &amp; Wholesale Rates</h2>
   <table class="rt">
-    <thead><tr><th>Product</th><th>Pack Size</th><th>Wholesale Rate</th></tr></thead>
+    <thead><tr><th>Product</th><th>Pack Size</th><th>Wholesale Rate</th><th>Minimum Order</th></tr></thead>
     <tbody>
-      <tr><td class="p"><img src="/lp/png/mg5-front.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Sugar Free Atta · 9 natural grains</small></span></td><td>5 KG</td><td class="w">Rs 1,600<small>per pack</small></td></tr>
-      <tr><td class="p"><img src="/lp/png/mg25-front.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Sugar Free Atta · 9 natural grains</small></span></td><td>2.5 KG</td><td class="w">Rs 850<small>per pack</small></td></tr>
-      <tr><td class="p"><img src="/lp/png/gf-front.webp" alt=""><span><b>Al Kissan Gluten Free Flour</b><small>Without wheat and barley · 8 grains</small></span></td><td>2 KG</td><td class="w">Rs 950<small>per pack</small></td></tr>
-      <tr><td class="p"><img src="/lp/png/barley-front.webp" alt=""><span><b>Al Kissan Barley Flour</b><small>Jau ka atta</small></span></td><td>1 KG</td><td class="w">Rs 330<small>per pack</small></td></tr>
+      <tr><td class="p"><img src="/lp/png/mg5-front.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Sugar Free Atta · 9 natural grains</small></span></td><td>5 KG</td><td class="w">Rs 1,600<small>per pack</small></td><td class="mo">5 Bags</td></tr>
+      <tr><td class="p"><img src="/lp/png/mg25-front.webp" alt=""><span><b>Al Kissan Multigrain Flour</b><small>Sugar Free Atta · 9 natural grains</small></span></td><td>2.5 KG</td><td class="w">Rs 850<small>per pack</small></td><td class="mo">10 Bags</td></tr>
+      <tr><td class="p"><img src="/lp/png/gf-front.webp" alt=""><span><b>Al Kissan Gluten Free Flour</b><small>Without wheat and barley · 8 grains</small></span></td><td>2 KG</td><td class="w">Rs 950<small>per pack</small></td><td class="mo">5 Bags</td></tr>
+      <tr><td class="p"><img src="/lp/png/barley-front.webp" alt=""><span><b>Al Kissan Barley Flour</b><small>Jau ka atta</small></span></td><td>1 KG</td><td class="w">Rs 330<small>per pack</small></td><td class="mo">10 Bags</td></tr>
     </tbody>
   </table>
-  <p class="note">These rates are only for wholesalers and distributors. Online and retail prices are different. Minimum order is 10 bags of each product. Delivery by NCS Cargo, booking charges paid by us.</p>
+  <p class="note">These rates are only for wholesalers and distributors. Online and retail prices are different. Minimum order per product: Multigrain 5 KG 5 bags, Multigrain 2.5 KG 10 bags, Gluten Free 2 KG 5 bags, Barley 1 KG 10 bags. Orders below this are not accepted. Delivery by NCS Cargo, booking charges paid by us.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -163,7 +173,7 @@ form .btn{grid-column:1/-1;width:100%}
   <h2>Four Simple Steps</h2>
   <div class="steps">
     <div class="rise"><b>Apply</b><span>Fill the agreement form below and send it on WhatsApp, or call us.</span></div>
-    <div class="rise"><b>Our Team Calls You</b><span>We confirm your city, areas and first order of at least 10 bags of each product.</span></div>
+    <div class="rise"><b>Our Team Calls You</b><span>We confirm your city, areas and first order, with at least the minimum bags of each product.</span></div>
     <div class="rise"><b>Booking By NCS Cargo</b><span>We book your order by NCS Cargo at our cost and share the slip.</span></div>
     <div class="rise"><b>Payment &amp; Delivery</b><span>Send payment to our Meezan Bank account and receive your stock.</span></div>
   </div>
@@ -178,7 +188,7 @@ form .btn{grid-column:1/-1;width:100%}
     <ol class="terms">
       <li><b>Parties.</b> This agreement is between AK Organics Food Pvt. Ltd (Al Kissan Foods), called "the Company", and the distributor or wholesaler named in the form below, called "the Distributor".</li>
       <li><b>Products and wholesale rates.</b> Multigrain Flour 5 KG Rs 1,600 · Multigrain Flour 2.5 KG Rs 850 · Gluten Free Flour 2 KG Rs 950 · Barley Flour 1 KG Rs 330, per pack. The Company may revise rates and will inform the Distributor before the next order.</li>
-      <li><b>Minimum order.</b> Every order must have at least 10 bags of each product.</li>
+      <li><b>Minimum order.</b> Every order must have at least: Multigrain 5 KG, 5 bags; Multigrain 2.5 KG, 10 bags; Gluten Free 2 KG, 5 bags; Barley 1 KG, 10 bags. The Company will not accept an order below these quantities.</li>
       <li><b>Delivery.</b> The Company books every order through NCS Cargo to the Distributor's city anywhere in Pakistan. The cargo booking charges are paid by the Company.</li>
       <li><b>Payment.</b> When the order is booked, the Company shares the booking slip with the Distributor. The Distributor sends the full payment immediately to the Company account:<br><span class="bank">Meezan Bank · Account Title: AK Organics Food Pvt. Ltd · IBAN: PK21MEZN0002920108975414</span></li>
       <li><b>Company responsibility.</b> The Company is responsible only for (a) bags that are torn or damaged in transit, and (b) expired bags. These are replaced by the Company. The Company has no other responsibility or liability.</li>
@@ -200,11 +210,12 @@ form .btn{grid-column:1/-1;width:100%}
       <label>Email (If Any)<input name="email" type="email" autocomplete="email"></label>
       <label>Business Type<select name="type"><option>Distributor</option><option>Wholesaler</option><option>Cash &amp; Carry / Super Store</option><option>Pharmacy Chain</option><option>Other</option></select></label>
       <label>Shops You Supply<select name="shops"><option>Less than 20</option><option>20 to 50</option><option>50 to 100</option><option>More than 100</option></select></label>
-      <h3 class="full">First Order <small>(minimum 10 bags of each product)</small></h3>
-      <label>Multigrain 5 KG (bags)<input name="q1" type="number" min="10" value="10" required></label>
-      <label>Multigrain 2.5 KG (bags)<input name="q2" type="number" min="10" value="10" required></label>
-      <label>Gluten Free 2 KG (bags)<input name="q3" type="number" min="10" value="10" required></label>
-      <label>Barley 1 KG (bags)<input name="q4" type="number" min="10" value="10" required></label>
+      <div class="full minord"><b>Minimum Order Per Product</b><div class="mb"><span><img src="/lp/png/mg5-front.webp" alt=""><em>Multigrain 5 KG</em><strong>5 Bags</strong></span><span><img src="/lp/png/mg25-front.webp" alt=""><em>Multigrain 2.5 KG</em><strong>10 Bags</strong></span><span><img src="/lp/png/gf-front.webp" alt=""><em>Gluten Free 2 KG</em><strong>5 Bags</strong></span><span><img src="/lp/png/barley-front.webp" alt=""><em>Barley 1 KG</em><strong>10 Bags</strong></span></div><p>Your order must have at least these quantities of all four products. We do not accept an order below these quantities.</p></div>
+      <h3 class="full">First Order <small>(at least the minimum bags shown above)</small></h3>
+      <label>Multigrain 5 KG (min 5 bags)<input name="q1" type="number" min="5" value="5" required></label>
+      <label>Multigrain 2.5 KG (min 10 bags)<input name="q2" type="number" min="10" value="10" required></label>
+      <label>Gluten Free 2 KG (min 5 bags)<input name="q3" type="number" min="5" value="5" required></label>
+      <label>Barley 1 KG (min 10 bags)<input name="q4" type="number" min="10" value="10" required></label>
       <p class="full total" id="tot"></p>
       <label class="full chk"><input type="checkbox" name="ok" required> I have read and agree to the terms of this distribution agreement.</label>
       <div class="full sig"><span>Distributor Signature: ____________________</span><span>Company Signature &amp; Stamp: ____________________</span><span>Date: ______________</span></div>
