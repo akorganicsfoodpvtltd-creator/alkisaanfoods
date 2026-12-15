@@ -438,11 +438,11 @@ dialog.pd::backdrop{background:rgba(16,26,72,.6);backdrop-filter:blur(3px)}
 @media(max-width:860px){.diet .wrap{grid-template-columns:1fr}.doc{max-width:420px}}
 </style>
 <section class="band diet" id="diet"><div class="wrap">
-  <div class="doc"><img src="/lp/img/doctor.webp" alt="Dr. Saira Hayat, dietitian"></div>
+  <div class="doc"><img src="/lp/img/doctor.webp" alt="Dr. Saira, Al Kissan AI Nutritionist (AI illustration)"></div>
   <div>
     <p class="kick">Personal nutrition</p>
-    <h2>Your Own Diet Plan From Dr. Saira Hayat</h2>
-    <p class="lead" style="margin-bottom:0">Senior Dietitian, M.Phil Clinical Nutrition. Tell us your age, height, weight and goal, and receive a personal plan on WhatsApp.</p>
+    <h2>Your Own Diet Plan From Dr. Saira</h2>
+    <p class="lead" style="margin-bottom:0">Al Kissan&#39;s AI Nutritionist. Tell us your age, height, weight and goal, and download your personal 7-day plan as a PDF right after payment.</p>
     <ul><li>Live BMI and daily calorie estimate while you fill the form</li><li>Plans for weight loss, sugar control, gluten allergy and healthy living</li><li>Simple Pakistani meals built around Al Kissan flours</li></ul>
     <div class="fee"><b>Rs 2,000</b><span>One-Time Fee · Meezan Bank</span></div>
     <p class="dgq">Choose your goal · اپنا مقصد چنیں</p><div class="dgoals" id="dgoals"><button type="button" data-g="sugar"><b>🩺 Sugar / Diabetes</b><small>شوگر</small></button><button type="button" data-g="lose"><b>⚖️ Weight Loss</b><small>وزن کم</small></button><button type="button" data-g="gain"><b>💪 Weight Gain</b><small>وزن زیادہ</small></button><button type="button" data-g="gluten"><b>🌾 Gluten Allergy</b><small>گلوٹن الرجی</small></button><button type="button" data-g="bp"><b>❤️ Blood Pressure</b><small>بلڈ پریشر</small></button><button type="button" data-g="chol"><b>🫀 Cholesterol & Heart</b><small>کولیسٹرول</small></button><button type="button" data-g="thyroid"><b>🦋 Thyroid</b><small>تھائیرائیڈ</small></button></div>
@@ -676,7 +676,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: redu
 /* diet goals: chosen goal goes into the WhatsApp message and the diet plan link */
 document.getElementById('dgoals')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');
  const sel=[...document.querySelectorAll('#dgoals button.on')];const names=sel.map(x=>x.querySelector('b').textContent.replace(/^\S+\s/,''));
- document.getElementById('dietWa').href='https://wa.me/923004809083?text='+encodeURIComponent('Assalam-o-Alaikum, I want an Al Kissan diet plan from Dr. Saira Hayat.'+(names.length?' My goal: '+names.join(', ')+'.':''));
+ document.getElementById('dietWa').href='https://wa.me/923004809083?text='+encodeURIComponent('Assalam-o-Alaikum, I want an Al Kissan diet plan.'+(names.length?' My goal: '+names.join(', ')+'.':''));
  document.getElementById('dietGo').href='/diet-plan'+(sel.length?'?goal='+sel.map(x=>x.dataset.g).join(','):'')});
 </script>
 <script src="/lp/assistant.js" data-stores="/lp/stores.json" data-logo="/lp/img/logo.webp" defer></script>
