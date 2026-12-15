@@ -139,3 +139,10 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 - AI answers: backend `routes/ai.js` (POST /api/ai, GET /api/ai/status) uses Google Gemini with Google Search. It stays OFF until `GEMINI_API_KEY` is set in Railway → backend service → Variables (key from aistudio.google.com, free tier). Never put the key in code or chat.
 - Visitor counter (top-left): shows the REAL all-time total ("1.2k visitors so far" style), today's real count on hover. Data: /api/visits (table site_visits).
 - Checkout (/checkout): every order also opens WhatsApp with the full order.
+
+## Update 15 Dec 2026
+- Diet plan form (/diet-plan): step 2 now has "Payment screenshot (photo or PDF)" (required, max 6 MB). On submit the screenshot uploads to backend POST /api/diet-plan (routes/diet.js) → Cloudinary folder `diet-payments` → saved in MySQL table `diet_requests` (ref DP-DDMM-NNNN, name, phone, email, goal, txn, payer, proof_url, details, status). WhatsApp 0300-4809083 then opens with all details + request number + screenshot link. Email copy still goes through /api/contact.
+- Assistant (public/lp/assistant.js): built-in knowledge (KB list) answers without AI: gluten in multigrain, which atta for whom, sugar-free meaning, not a cure, roti/kneading tips, storage/expiry, kids/family, pregnancy, BP/cholesterol/heart/thyroid, order status, complaints, company info, natural/no mixing, jobs, abroad delivery, corn/chakki coming soon, diet plan fee/steps, delivery time, 1-pack minimum. Main answers in Roman Urdu, English and Urdu script (by the customer's language).
+- AI (Gemini + Google Search) still needs GEMINI_API_KEY in Railway → Variables; until then unknown questions go to WhatsApp.
+- Inner pages (Next.js) use the home page header/store strip/footer via public/lp/chrome.js (<ak-top>, <ak-header>, <ak-strip>, <ak-footer>), also on /distribution.
+- Fixed broken share image (og:image) and Organization logo URL in the home page structured data (Google logo/favicon); favicon files: app/favicon.ico, app/icon.png.
