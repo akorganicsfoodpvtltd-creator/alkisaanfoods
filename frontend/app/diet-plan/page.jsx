@@ -54,6 +54,8 @@ export default function DietPlanPage() {
   const [step, setStep] = useState(1);
   const [txn, setTxn] = useState("");
   const [payer, setPayer] = useState("");
+  const [proof, setProof] = useState(null);
+  const [ref, setRef] = useState("");
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -98,10 +100,37 @@ export default function DietPlanPage() {
       `Payment: ${BANK.bank} · Txn ID ${txn} · Paid by ${payer}`,
     ].join("\n");
 
+  const pickProof = (e) => {
+    setErr("");
+    const file = e.target.files?.[0] || null;
+    if (file && file.size > 6 * 1024 * 1024) { setProof(null); e.target.value = ""; return setErr("The screenshot is larger than 6 MB. Please attach a smaller photo."); }
+    setProof(file);
+  };
+
   const submit = async () => {
     setErr("");
     if (!txn.trim() || !payer.trim()) return setErr("Please enter the transaction ID and the name on the paying account.");
+    if (!proof) return setErr("Please attach your payment screenshot (photo or PDF).");
     setSending(true);
+    // open the WhatsApp window now (browsers block it after a wait), fill it once the upload is done
+    const win = window.open("about:blank", "_blank");
+    let refNo = "", link = "";
+    try {
+      const fd = new FormData();
+      fd.append("proof", proof);
+      fd.append("name", f.name);
+      fd.append("phone", f.phone);
+      fd.append("email", f.email);
+      fd.append("goal", GOALS.find((g) => g.v === f.goal)?.en || f.goal);
+      fd.append("txn", txn);
+      fd.append("payer", payer);
+      fd.append("details", summary());
+      const r = await fetch(`${API_URL}/api/diet-plan`, { method: "POST", body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.success) { refNo = d.ref; link = d.proof_url; setRef(d.ref); }
+    } catch {
+      /* WhatsApp below still carries the request */
+    }
     try {
       await fetch(`${API_URL}/api/contact`, {
         method: "POST",
@@ -111,9 +140,12 @@ export default function DietPlanPage() {
     } catch {
       /* WhatsApp below still carries the request */
     }
+    const msg = (refNo ? `*DIET PLAN REQUEST ${refNo}*\n` : "") + summary() + (link ? `\nPayment screenshot: ${link}` : "\n(Payment screenshot: attaching here in WhatsApp)");
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    if (win && !win.closed) win.location.href = url; else window.open(url, "_blank", "noopener");
+    try { if (window.fbq) window.fbq("track", "Lead", { value: FEE, currency: "PKR" }); if (window.gtag) window.gtag("event", "generate_lead", { value: FEE, currency: "PKR" }); } catch {}
     setSending(false);
     setSent(true);
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(summary())}`, "_blank", "noopener");
   };
 
   const copyIban = async () => {
@@ -313,12 +345,20 @@ export default function DietPlanPage() {
               <h2 className="text-2xl font-extrabold text-[#1c2340]">Confirm your payment</h2>
               <label className={`${label} mt-5`}>Transaction ID / reference no.<input className={input} value={txn} onChange={(e) => setTxn(e.target.value)} /></label>
               <label className={`${label} mt-4`}>Name on the paying account<input className={input} value={payer} onChange={(e) => setPayer(e.target.value)} /></label>
+              <label className={`${label} mt-4`}>
+                Payment screenshot (photo or PDF)
+                <span className={`mt-1 flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed px-4 ${proof ? "border-[#25D366] bg-[#effcf3]" : "border-gray-300 bg-white"}`}>
+                  <span className="rounded-full bg-[#1b2a6b] px-4 py-2 text-sm font-bold text-white">{proof ? "Change" : "Attach"}</span>
+                  <span className="truncate text-sm font-normal text-gray-600">{proof ? `✓ ${proof.name}` : "Tap to choose the screenshot from your phone"}</span>
+                  <input type="file" accept="image/*,application/pdf" className="sr-only" onChange={pickProof} />
+                </span>
+              </label>
               {err && <p className="mt-3 text-sm font-semibold text-red-700">{err}</p>}
               <button onClick={submit} disabled={sending} className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-lg font-bold text-white disabled:opacity-50">
-                <FaWhatsapp size={22} /> {sending ? "Sending…" : "Send request on WhatsApp"}
+                <FaWhatsapp size={22} /> {sending ? "Uploading screenshot…" : "Submit & send on WhatsApp"}
               </button>
               <button onClick={() => setStep(1)} className="mt-3 min-h-[44px] w-full rounded-full text-sm font-semibold text-[#1b2a6b]">← Edit my details</button>
-              <p className="mt-2 text-xs text-gray-500">WhatsApp opens with your details filled in. Please also attach your payment screenshot there.</p>
+              <p className="mt-2 text-xs text-gray-500">Your screenshot is saved with your request, and WhatsApp opens with all your details and the screenshot link. Press Send there.</p>
             </div>
           </div>
         )}
@@ -326,6 +366,7 @@ export default function DietPlanPage() {
         {sent && (
           <div className="mt-6 rounded-3xl bg-[#e9f9ee] p-6 text-center text-[#14532d]" role="status">
             <p className="text-xl font-extrabold">Thank you, {f.name.split(" ")[0]}!</p>
+            {ref && <p className="mt-1 font-bold">Your request number: {ref}</p>}
             <p className="mt-1">
               If WhatsApp did not open, send your details to{" "}
               <a className="font-bold underline" href={`https://wa.me/${WHATSAPP}`}>0300-4809083</a>. After we confirm your payment, Dr. Saira Hayat will send your diet plan on WhatsApp.
