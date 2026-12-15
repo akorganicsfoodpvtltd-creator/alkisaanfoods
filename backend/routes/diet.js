@@ -3,8 +3,13 @@ import multer from "multer";
 import { v2 as cloudinary } from "cloudinary";
 import pool from "../config/db.js";
 import "../config/cloudinaryConfig.js";
+import { buildPlan } from "../utils/dietPlan.js";
+import { planPdf } from "../utils/dietPdf.js";
 
 // Diet plan requests from alkissanfoods.com/diet-plan.
+// After the form + payment screenshot, the plan is made at once (utils/dietPlan.js, by "Dr. Saira",
+// Al Kissan's AI nutritionist) and the customer downloads it as a PDF:
+//   POST /api/diet-plan/pdf  (form fields: ref, phone = the WhatsApp number used in the form)
 // The customer fills the form, pays Rs 2,000 and attaches the payment screenshot here.
 // The screenshot goes to Cloudinary (folder "diet-payments"); the request is saved in MySQL
 // table diet_requests; the website then opens WhatsApp 0300-4809083 with the details and the
@@ -48,6 +53,7 @@ function ensureTable() {
           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )`
       )
+      .then(() => pool.query("ALTER TABLE diet_requests ADD COLUMN plan MEDIUMTEXT").catch(() => {}))
       .catch((err) => {
         ready = null;
         throw err;
@@ -94,23 +100,51 @@ router.post("/", (req, res) => {
       const up = await toCloudinary(req.file);
       const d = new Date(Date.now() + 5 * 3600 * 1000);
       const ref = "DP-" + String(d.getUTCDate()).padStart(2, "0") + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + Math.floor(1000 + Math.random() * 9000);
-      let id = null;
+      let conditions = [];
+      try { conditions = JSON.parse(b.conditions || "[]"); } catch {}
+      const plan = buildPlan({
+        name: cut(b.name, 80), age: b.age, gender: b.gender, heightCm: b.heightCm, weight: b.weight,
+        activity: b.activity, goal: cut(b.goalKey, 20), conditions: Array.isArray(conditions) ? conditions.slice(0, 10) : [], notes: cut(b.notes, 300),
+      });
+      let saved = false;
       try {
         await ensureTable();
-        const [r] = await pool.query(
-          "INSERT INTO diet_requests (ref,name,phone,email,goal,txn,payer,proof_url,details) VALUES (?,?,?,?,?,?,?,?,?)",
-          [ref, cut(b.name, 120), cut(b.phone, 40), cut(b.email, 160), cut(b.goal, 80), cut(b.txn, 80), cut(b.payer, 120), up.secure_url, cut(b.details, 4000)]
+        await pool.query(
+          "INSERT INTO diet_requests (ref,name,phone,email,goal,txn,payer,proof_url,details,plan) VALUES (?,?,?,?,?,?,?,?,?,?)",
+          [ref, cut(b.name, 120), cut(b.phone, 40), cut(b.email, 160), cut(b.goal, 80), cut(b.txn, 80), cut(b.payer, 120), up.secure_url, cut(b.details, 4000), JSON.stringify(plan)]
         );
-        id = r.insertId;
+        saved = true;
       } catch (dbErr) {
         console.error("diet_requests save failed:", dbErr.message);
       }
-      res.json({ success: true, ref, id, proof_url: up.secure_url });
+      res.json({ success: true, ref, saved, proof_url: up.secure_url, pdf: saved });
     } catch (err) {
       console.error("diet upload failed:", err.message);
       res.status(500).json({ success: false, message: "Could not upload the screenshot. Please send it on WhatsApp." });
     }
   });
+});
+
+const digits = (v) => String(v || "").replace(/\D/g, "").slice(-10);
+
+// Download the plan as PDF. The phone number from the form must match (last 10 digits).
+// (sent as a form POST so the phone number never goes into a URL)
+router.post("/pdf", express.urlencoded({ extended: false, limit: "4kb" }), async (req, res) => {
+  const ref = cut(req.body?.ref, 20).toUpperCase();
+  const phone = digits(req.body?.phone);
+  if (!/^DP-\d{4}-\d{4}$/.test(ref) || phone.length < 10) return res.status(400).send("Please give the plan number and your WhatsApp number.");
+  try {
+    await ensureTable();
+    const [[row]] = await pool.query("SELECT phone, plan FROM diet_requests WHERE ref = ? ORDER BY id DESC LIMIT 1", [ref]);
+    if (!row || !row.plan || digits(row.phone) !== phone) return res.status(404).send("No plan found for this plan number and phone number.");
+    const plan = JSON.parse(row.plan);
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="Al-Kissan-Diet-Plan-${ref}.pdf"`);
+    planPdf(plan, ref, res);
+  } catch (err) {
+    console.error("diet pdf failed:", err.message);
+    res.status(500).send("Could not make the PDF right now. Please try again or WhatsApp 0300-4809083.");
+  }
 });
 
 export default router;
