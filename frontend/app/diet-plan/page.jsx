@@ -11,7 +11,7 @@ const BANK = {
   iban: "PK21MEZN0002920108975414",
 };
 const WHATSAPP = "923004809083";
-const DOCTOR = { name: "Dr. Saira Hayat", title: "Senior Dietitian & Nutritionist", degree: "M.Phil Clinical Nutrition", photo: "/dietician.png" };
+const DOCTOR = { name: "Dr. Saira", title: "Al Kissan AI Nutritionist", degree: "AI-made plan, ready right after payment", photo: "/dietician.png" };
 
 const VIDEOS = [
   { id: "Fc-TfW6UlLc", title: "Al Kissan Multigrain Flour" },
@@ -56,6 +56,9 @@ export default function DietPlanPage() {
   const [payer, setPayer] = useState("");
   const [proof, setProof] = useState(null);
   const [ref, setRef] = useState("");
+  const [planReady, setPlanReady] = useState(false);
+  const [waMsg, setWaMsg] = useState("");
+  const [look, setLook] = useState({ ref: "", phone: "" });
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -112,9 +115,7 @@ export default function DietPlanPage() {
     if (!txn.trim() || !payer.trim()) return setErr("Please enter the transaction ID and the name on the paying account.");
     if (!proof) return setErr("Please attach your payment screenshot (photo or PDF).");
     setSending(true);
-    // open the WhatsApp window now (browsers block it after a wait), fill it once the upload is done
-    const win = window.open("about:blank", "_blank");
-    let refNo = "", link = "";
+    let refNo = "", link = "", ready = false;
     try {
       const fd = new FormData();
       fd.append("proof", proof);
@@ -125,9 +126,17 @@ export default function DietPlanPage() {
       fd.append("txn", txn);
       fd.append("payer", payer);
       fd.append("details", summary());
+      fd.append("age", f.age);
+      fd.append("gender", f.gender);
+      fd.append("heightCm", String(stats?.h || ""));
+      fd.append("weight", f.weight);
+      fd.append("activity", String(f.activity));
+      fd.append("goalKey", f.goal);
+      fd.append("conditions", JSON.stringify(f.conditions));
+      fd.append("notes", f.notes || "");
       const r = await fetch(`${API_URL}/api/diet-plan`, { method: "POST", body: fd });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d.success) { refNo = d.ref; link = d.proof_url; setRef(d.ref); }
+      if (r.ok && d.success) { refNo = d.ref; link = d.proof_url; ready = !!d.pdf; setRef(d.ref); setPlanReady(ready); }
     } catch {
       /* WhatsApp below still carries the request */
     }
@@ -140,12 +149,14 @@ export default function DietPlanPage() {
     } catch {
       /* WhatsApp below still carries the request */
     }
-    const msg = (refNo ? `*DIET PLAN REQUEST ${refNo}*\n` : "") + summary() + (link ? `\nPayment screenshot: ${link}` : "\n(Payment screenshot: attaching here in WhatsApp)");
+    const msg = (refNo ? `*DIET PLAN ${refNo}*\n` : "") + summary() + (link ? `\nPayment screenshot: ${link}` : "\n(Payment screenshot: attaching here in WhatsApp)");
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-    if (win && !win.closed) win.location.href = url; else window.open(url, "_blank", "noopener");
+    setWaMsg(url);
+    if (!ready) window.open(url, "_blank", "noopener");
     try { if (window.fbq) window.fbq("track", "Lead", { value: FEE, currency: "PKR" }); if (window.gtag) window.gtag("event", "generate_lead", { value: FEE, currency: "PKR" }); } catch {}
     setSending(false);
     setSent(true);
+    setStep(3);
   };
 
   const copyIban = async () => {
@@ -166,14 +177,14 @@ export default function DietPlanPage() {
             </p>
             <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">Make your own diet plan</h1>
             <p className="mt-4 max-w-xl text-lg text-white/85">
-              Tell us your age, height, weight and goal. Our senior dietitian <strong>Dr. Saira Hayat</strong> (M.Phil Clinical
-              Nutrition) prepares a personal plan for you and sends it on WhatsApp.
+              Tell us your age, height, weight and goal. <strong>Dr. Saira</strong>, Al Kissan&apos;s AI Nutritionist, makes your personal
+              7-day diet plan right after payment. Download it as a PDF and keep or share it.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
                 [FaClipboardList, "1. Fill your details"],
                 [FaUniversity, `2. Pay Rs ${FEE.toLocaleString()}`],
-                [FaUserMd, "3. Get your plan"],
+                [FaUserMd, "3. Download your plan"],
               ].map(([Icon, t]) => (
                 <li key={t} className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 font-semibold">
                   <Icon className="text-[#F5C518]" aria-hidden="true" /> {t}
@@ -184,7 +195,7 @@ export default function DietPlanPage() {
           <div className="self-center rounded-3xl bg-white/10 p-6 text-center">
             <p className="text-sm uppercase tracking-wide text-white/70">Personal diet plan fee</p>
             <p className="mt-1 text-5xl font-extrabold text-[#F5C518]">Rs {FEE.toLocaleString()}</p>
-            <p className="mt-2 text-white/80">Prepared by a qualified dietitian, delivered on WhatsApp</p>
+            <p className="mt-2 text-white/80">Made by our AI Nutritionist · PDF download right after payment</p>
           </div>
         </div>
       </section>
@@ -278,7 +289,7 @@ export default function DietPlanPage() {
                 <p className="text-sm font-semibold uppercase tracking-wide text-[#3DBE29]">Your plan is made by</p>
                 <h2 className="text-2xl font-extrabold text-[#1c2340]">{DOCTOR.name}</h2>
                 <p className="text-gray-600">{DOCTOR.title} · {DOCTOR.degree}</p>
-                <p className="mt-3 text-sm text-gray-600">Personal plans for weight, sugar and digestion, built around simple Pakistani meals and Al Kissan flours.</p>
+                <p className="mt-3 text-sm text-gray-600">Personal 7-day plans for sugar, weight, BP, cholesterol, thyroid and gluten allergy, built around simple Pakistani meals and Al Kissan flours. Our team also reads the plans.</p>
                 <a href={`https://wa.me/${WHATSAPP}`} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 font-semibold text-white">
                   <FaWhatsapp /> 0300-4809083
                 </a>
@@ -305,7 +316,7 @@ export default function DietPlanPage() {
                     <span>Suggested flour for you: <strong>{stats.flour}</strong></span>
                   </p>
                   <p className="mt-3 text-xs text-gray-500">
-                    This is a general estimate (Asian BMI ranges). Your full plan is made by our dietitian after reviewing your details.
+                    This is a general estimate (Asian BMI ranges). Your full 7-day plan is made by Dr. Saira, our AI Nutritionist, from your details.
                     Always follow your own doctor’s advice on medicines.
                   </p>
                 </>
@@ -317,7 +328,7 @@ export default function DietPlanPage() {
           </div>
         )}
 
-        {step === 2 && (
+        {step === 2 && !sent && (
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
               <h2 className="text-2xl font-extrabold text-[#1c2340]">Pay Rs {FEE.toLocaleString()}</h2>
@@ -355,10 +366,10 @@ export default function DietPlanPage() {
               </label>
               {err && <p className="mt-3 text-sm font-semibold text-red-700">{err}</p>}
               <button onClick={submit} disabled={sending} className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-lg font-bold text-white disabled:opacity-50">
-                <FaWhatsapp size={22} /> {sending ? "Uploading screenshot…" : "Submit & send on WhatsApp"}
+                {sending ? "Making your plan…" : "Submit & get my diet plan"}
               </button>
               <button onClick={() => setStep(1)} className="mt-3 min-h-[44px] w-full rounded-full text-sm font-semibold text-[#1b2a6b]">← Edit my details</button>
-              <p className="mt-2 text-xs text-gray-500">Your screenshot is saved with your request, and WhatsApp opens with all your details and the screenshot link. Press Send there.</p>
+              <p className="mt-2 text-xs text-gray-500">Your screenshot is saved with your request. Your 7-day plan is made right away and you can download it as a PDF.</p>
             </div>
           </div>
         )}
@@ -366,13 +377,46 @@ export default function DietPlanPage() {
         {sent && (
           <div className="mt-6 rounded-3xl bg-[#e9f9ee] p-6 text-center text-[#14532d]" role="status">
             <p className="text-xl font-extrabold">Thank you, {f.name.split(" ")[0]}!</p>
-            {ref && <p className="mt-1 font-bold">Your request number: {ref}</p>}
-            <p className="mt-1">
-              If WhatsApp did not open, send your details to{" "}
-              <a className="font-bold underline" href={`https://wa.me/${WHATSAPP}`}>0300-4809083</a>. After we confirm your payment, Dr. Saira Hayat will send your diet plan on WhatsApp.
-            </p>
+            {planReady ? (
+              <>
+                <p className="mt-1">Your personal 7-day diet plan is ready.</p>
+                <p className="mt-2 text-lg font-extrabold">Plan number: {ref}</p>
+                <form method="POST" action={`${API_URL}/api/diet-plan/pdf`} target="_blank" className="mt-4">
+                  <input type="hidden" name="ref" value={ref} />
+                  <input type="hidden" name="phone" value={f.phone} />
+                  <button className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-[#1b2a6b] px-8 text-lg font-bold text-white shadow-lg">
+                    ⬇ Download My Diet Plan (PDF)
+                  </button>
+                </form>
+                <p className="mt-3 text-sm">Keep your plan number. You can download the plan again any time below with this number and your WhatsApp number.</p>
+                {waMsg && (
+                  <a href={waMsg} target="_blank" rel="noopener" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#25D366] px-5 text-sm font-semibold text-[#14532d]">
+                    <FaWhatsapp /> Questions? Message us on WhatsApp
+                  </a>
+                )}
+              </>
+            ) : (
+              <p className="mt-1">
+                {ref && <strong>Request number: {ref}. </strong>}
+                We could not make the PDF right now. WhatsApp has opened with your details: press Send there and our team will send your plan. You can also message{" "}
+                <a className="font-bold underline" href={waMsg || `https://wa.me/${WHATSAPP}`}>0300-4809083</a>.
+              </p>
+            )}
           </div>
         )}
+      </section>
+
+      {/* download again */}
+      <section className="mx-auto max-w-5xl px-5 pb-12">
+        <div className="rounded-3xl bg-white p-6 shadow-sm md:p-8">
+          <h2 className="text-xl font-extrabold text-[#1c2340]">Already have a plan? Download it again</h2>
+          <p className="mt-1 text-sm text-gray-600">Enter your plan number (like DP-1512-1234) and the WhatsApp number you gave in the form.</p>
+          <form method="POST" action={`${API_URL}/api/diet-plan/pdf`} target="_blank" className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+            <input name="ref" required placeholder="Plan number" value={look.ref} onChange={(e) => setLook({ ...look, ref: e.target.value.toUpperCase() })} className={input} aria-label="Plan number" />
+            <input name="phone" required inputMode="tel" placeholder="03xx xxxxxxx" value={look.phone} onChange={(e) => setLook({ ...look, phone: e.target.value })} className={input} aria-label="WhatsApp number" />
+            <button className="mt-1 min-h-[48px] rounded-full bg-[#1b2a6b] px-6 font-bold text-white">Download PDF</button>
+          </form>
+        </div>
       </section>
 
       {/* videos */}
