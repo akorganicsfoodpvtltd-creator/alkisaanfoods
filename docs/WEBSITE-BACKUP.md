@@ -146,3 +146,11 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 - AI (Gemini + Google Search) still needs GEMINI_API_KEY in Railway → Variables; until then unknown questions go to WhatsApp.
 - Inner pages (Next.js) use the home page header/store strip/footer via public/lp/chrome.js (<ak-top>, <ak-header>, <ak-strip>, <ak-footer>), also on /distribution.
 - Fixed broken share image (og:image) and Organization logo URL in the home page structured data (Google logo/favicon); favicon files: app/favicon.ico, app/icon.png.
+
+## Update 15 Dec 2026 (night): automatic diet plan PDF
+- "Dr. Saira" is Al Kissan's AI Nutritionist (an AI character, labelled as AI on the site, in the assistant and in the PDF). Human degrees (M.Phil, Senior Dietitian) and the surname were removed.
+- After the form + payment screenshot, backend POST /api/diet-plan makes the plan at once (backend/utils/dietPlan.js: BMI, Asian ranges, calories by Mifflin-St Jeor, goal and health conditions, 7-day Pakistani meal plan with Al Kissan atta, eat/avoid, tips) and saves it as JSON in diet_requests.plan.
+- PDF: backend/utils/dietPdf.js (pdfkit, fonts + logo in backend/assets/diet): cover band, client card, BMI/calorie tiles, atta box, eat/avoid, 7 days, advice, signature "Dr. Saira, AI Nutritionist", red "AI DIET PLAN" stamp, AI disclaimer.
+- Download: POST /api/diet-plan/pdf with form fields ref + phone (must match the form's WhatsApp number). The diet page shows "Download My Diet Plan (PDF)" right after submit, and a "Download it again" box (plan number + WhatsApp number).
+- If the upload or plan fails, WhatsApp opens with all details so nothing is lost.
+- Live test on 15 Dec: plan DP-1512-2634 (name "TEST Claude (ignore)", phone 03000000001) is a test row.
