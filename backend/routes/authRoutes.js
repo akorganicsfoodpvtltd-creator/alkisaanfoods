@@ -70,7 +70,8 @@ router.get(
           id: req.user.id || Date.now(),
           email: normalizedEmail,
           role: role,
-          name: req.user.displayName || normalizedEmail.split("@")[0],
+          name: req.user.displayName || [req.user.first_name || req.user.firstName, req.user.last_name || req.user.lastName].filter(Boolean).join(" ") || normalizedEmail.split("@")[0],
+          picture: req.user.picture || "",
           loginMethod: "google"
         },
         process.env.JWT_SECRET,
