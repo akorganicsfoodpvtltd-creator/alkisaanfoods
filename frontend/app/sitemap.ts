@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE = "https://alkissanfoods.com";
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://alkisaanfoods-production-34db.up.railway.app";
+  "https://alkisaanfoods-production.up.railway.app";
 
 const toSlug = (name = "") => name.replace(/\s+/g, "-").toLowerCase();
 
