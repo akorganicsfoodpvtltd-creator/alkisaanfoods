@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -45,7 +46,7 @@ app.use(cors({
 
 // ✅ SESSION — sirf ek baar (duplicate hata diya)
 app.use(session({
-  secret: process.env.JWT_SECRET || "alkissan_secret",
+  secret: process.env.SESSION_SECRET || process.env.JWT_SECRET || crypto.randomBytes(32).toString("hex"),
   resave: false,
   saveUninitialized: false,
   cookie: { 
