@@ -70,10 +70,10 @@
   /* ---------- markup ---------- */
   var btn = document.createElement('button');
   btn.className = 'aka-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask the Al Kissan Foods Assistant');
-  btn.innerHTML = '<img src="' + LOGO + '" alt=""><i class="dot"></i><span>Ask Al Kissan Foods</span>';
+  btn.innerHTML = '<img src="' + LOGO + '" alt=""><i class="dot"></i><span>Ask Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup></span>';
   var box = document.createElement('div');
   box.className = 'aka'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Al Kissan Foods Assistant');
-  box.innerHTML = '<div class="aka-hd"><img src="' + LOGO + '" alt=""><div><b>Al Kissan Foods Assistant</b><small>Urdu · English · Roman Urdu · Orders</small></div><button type="button" aria-label="Close">×</button></div>' +
+  box.innerHTML = '<div class="aka-hd"><img src="' + LOGO + '" alt=""><div><b>Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup> Assistant</b><small>Urdu · English · Roman Urdu · Orders</small></div><button type="button" aria-label="Close">×</button></div>' +
     '<div class="aka-log" aria-live="polite"></div>' +
     '<form class="aka-f"><input type="text" placeholder="Sawal likhein… / Type here… / یہاں لکھیں" aria-label="Your question" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>' +
     '<div class="aka-note">Jis sawal ka jawab yahan na mile, hamari team WhatsApp par jawab degi.</div>';
@@ -271,8 +271,8 @@
       en: 'Sorry about that! Send a <b>photo</b> of the problem with your order number and name on WhatsApp 0300-4809083. Al Kissan has a <b>14-day money back guarantee</b>, and the team will sort it out.',
       ur: 'معذرت! مسئلے کی <b>تصویر</b>، آرڈر نمبر اور نام واٹس ایپ 0300-4809083 پر بھیج دیں۔ الکسان پر <b>14 دن کی منی بیک گارنٹی</b> ہے، ٹیم مسئلہ حل کرے گی۔', a: ['wa:Assalam-o-Alaikum, mujhe apne order mein masla hai.'] },
     { n: [['company', 'kaun ho', 'who are', 'about', 'malik', 'owner', 'kahan se', 'factory', 'banate', 'کمپنی', 'فیکٹری', 'ak organics']],
-      ro: '<b>Al Kissan Foods</b> <b>AK Organics Food Pvt. Ltd</b> ka brand hai, Lahore, Pakistan. Hum Pakistan ka pehla <b>Sugar Free Multigrain Atta</b>, Gluten Free Atta aur Barley Atta banate hain: Halal, ISO 22000, Punjab Food Authority licensed, PCSIR aur Qarshi lab tested.\nOffice: Office 305, Sector A2, Block 4, Haider Road, Township, Lahore.',
-      en: '<b>Al Kissan Foods</b> is a brand of <b>AK Organics Food Pvt. Ltd</b>, Lahore, Pakistan. We make Pakistan\'s first <b>Sugar Free Multigrain Atta</b>, plus Gluten Free and Barley Atta: Halal, ISO 22000, Punjab Food Authority licensed, PCSIR and Qarshi lab tested.\nOffice: Office 305, Sector A2, Block 4, Haider Road, Township, Lahore.',
+      ro: '<b>Al Kissan Foods</b> <b>AK Organics Food Pvt. Ltd<sup style="font-size:.6em">®</sup></b> ka brand hai, Lahore, Pakistan. Hum Pakistan ka pehla <b>Sugar Free Multigrain Atta</b>, Gluten Free Atta aur Barley Atta banate hain: Halal, ISO 22000, Punjab Food Authority licensed, PCSIR aur Qarshi lab tested.\nOffice: Office 305, Sector A2, Block 4, Haider Road, Township, Lahore.',
+      en: '<b>Al Kissan Foods</b> is a brand of <b>AK Organics Food Pvt. Ltd<sup style="font-size:.6em">®</sup></b>, Lahore, Pakistan. We make Pakistan\'s first <b>Sugar Free Multigrain Atta</b>, plus Gluten Free and Barley Atta: Halal, ISO 22000, Punjab Food Authority licensed, PCSIR and Qarshi lab tested.\nOffice: Office 305, Sector A2, Block 4, Haider Road, Township, Lahore.',
       ur: '<b>الکسان فوڈز</b> <b>اے کے آرگینکس فوڈ پرائیویٹ لمیٹڈ</b> کا برانڈ ہے، لاہور، پاکستان۔ ہم پاکستان کا پہلا <b>شوگر فری ملٹی گرین آٹا</b>، گلوٹن فری آٹا اور جو کا آٹا بناتے ہیں: حلال، ISO 22000، پنجاب فوڈ اتھارٹی لائسنس یافتہ، PCSIR اور قرشی لیب ٹیسٹڈ۔\nدفتر: آفس 305، سیکٹر A2، بلاک 4، حیدر روڈ، ٹاؤن شپ، لاہور۔' },
     { n: [['preserv', 'chemical', 'کیمیکل', 'milawat', 'ملاوٹ', 'natural', 'organic', 'pure', 'khalis', 'خالص']],
       ro: 'Al Kissan atta <b>100% natural</b> ajza se bana hai, lab tested (PCSIR aur Qarshi) aur Punjab Food Authority licensed hai. Ajza pack par likhe hain.',
@@ -342,8 +342,8 @@
 
     var plain = q.replace(/ (hi|hello|hey|salam|aoa|assalam|o|alaikum|alaykum|walaikum|assalamualaikum|assalamoalaikum|ji|jee|sir|bhai) /g, ' ').replace(/ (hi|hello|hey|salam|aoa|assalam|o|alaikum|alaykum|walaikum|ji|jee|sir|bhai) /g, ' ').replace(/السلام|علیکم|سلام/g, '').trim();
     if (greet && plain.length < 3) {
-      say(L(l, 'Wa Alaikum Assalam! 🌾 Main <b>Al Kissan Foods Assistant</b> hoon. Al Kissan ke atta, qeemat, sugar ke liye sahi atta, qareebi store, delivery ya order: bataiye kya madad karoon?',
-        'Wa Alaikum Assalam! 🌾 I am the <b>Al Kissan Foods Assistant</b>. Ask me about Al Kissan atta, prices, the right atta for sugar, the nearest store, delivery, or place an order.',
+      say(L(l, 'Wa Alaikum Assalam! 🌾 Main <b>Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup> Assistant</b> hoon. Al Kissan ke atta, qeemat, sugar ke liye sahi atta, qareebi store, delivery ya order: bataiye kya madad karoon?',
+        'Wa Alaikum Assalam! 🌾 I am the <b>Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup> Assistant</b>. Ask me about Al Kissan atta, prices, the right atta for sugar, the nearest store, delivery, or place an order.',
         'وعلیکم السلام! 🌾 میں <b>الکسان فوڈز اسسٹنٹ</b> ہوں۔ الکسان کے آٹے، قیمت، شوگر کے لیے صحیح آٹا، قریبی سٹور، ڈیلیوری یا آرڈر: بتائیں کیا مدد کروں؟'));
       acts(MENU); return;
     }
@@ -443,7 +443,7 @@
     box.classList.add('open'); btn.style.display = 'none';
     if (!started) {
       started = true; loadStores();
-      say('Assalam-o-Alaikum! 👋 Main <b>Al Kissan Foods Assistant</b> hoon.\nAl Kissan ke atta, qeemat, sugar ke liye kaun sa atta, qareebi store, delivery, wholesale ya order: Urdu, English ya Roman Urdu mein kuch bhi poochein.');
+      say('Assalam-o-Alaikum! 👋 Main <b>Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup> Assistant</b> hoon.\nAl Kissan ke atta, qeemat, sugar ke liye kaun sa atta, qareebi store, delivery, wholesale ya order: Urdu, English ya Roman Urdu mein kuch bhi poochein.');
       acts(MENU);
     }
     setTimeout(function () { input.focus(); }, 200);
