@@ -37,7 +37,6 @@
 | **GitHub** | All code (frontend + backend). Every commit is a backup. | `akorganicsfoodpvtltd-creator`, repo `alkisaanfoods`, branch `main` | Code, `docs/`, `backend/backup-data/` (products.json, stores.json, stores.csv, image-urls.txt) |
 | **Vercel** | Hosts the website (Next.js). Every push to `main` goes live in 1–2 min. | Al Kissan account, project `alkisaanfoods` | Website build. Domains: alkissanfoods.com and www (www redirects) |
 | **Railway (NEW, Al Kissan account)** | Backend API (Express) + MySQL database | Al Kissan Foods workspace, **Hobby plan ($5/month), paid 17 Dec 2026 by the owner** | Orders, users, profiles, diet requests, visitors, stores, products |
-| Railway (OLD, bcsm-s22-060@superior.edu.pk) | Old backend `alkisaanfoods-production-34db.up.railway.app` | Old account; **the owner says it is no longer used**; nothing to copy from it | Not needed |
 | **Cloudinary** | Images: logos, products, store logos, diet payment screenshots (folder `diet-payments`), profile photos (folder `profiles`) | cloud `drq7cljyn` | Images. **The API secret was once committed to the repo: the owner should regenerate it.** |
 | **Google Cloud (OAuth)** | "Login with Google" | Must be made again in the Al Kissan Google account (see section 9) | Client ID / Secret |
 | Google Analytics 4 | Visitor stats | `G-8G5VFWP8SH` | – |
@@ -79,7 +78,7 @@
 - **Inner pages** use `<ak-top> <ak-header> <ak-strip> <ak-footer>` from `/lp/chrome.js` (shadow DOM).
 - **Backend address used by the frontend:**
   - `assistant.js` and `chrome.js` have `API` hardcoded.
-  - Next pages use `process.env.NEXT_PUBLIC_API_URL`, defaulting to the OLD URL `https://alkisaanfoods-production-34db.up.railway.app`.
+  - Next pages use `process.env.NEXT_PUBLIC_API_URL`, defaulting to `https://alkisaanfoods-production.up.railway.app`.
   - **These must be switched to the new Railway URL (section 9).**
 
 ### Working copies (in the backup zip)
@@ -174,17 +173,10 @@ Before deploying frontend changes, run `npx next build` locally. Stub `next/font
    - Authorized redirect URI: `https://api.alkissanfoods.com/api/auth/google/callback`. Also add `https://alkisaanfoods-production.up.railway.app/api/auth/google/callback` if the custom domain is not ready yet; then the callbackURL in `backend/config/passport.js` must match.
    - The owner pastes `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` into the Railway Variables.
 4. **Email (optional):** `EMAIL_HOST/EMAIL_PORT/EMAIL_USER/EMAIL_PASSWORD` or `RESEND_API_KEY`, needed for login codes and order emails. The owner pastes them.
-5. **Point the website to the new backend:**
-   - Either add custom domain `api.alkissanfoods.com` to the new Railway service (Settings → Networking → Custom Domain) and change its DNS CNAME at the domain provider to the value Railway shows;
-   - and/or replace the old URL `alkisaanfoods-production-34db.up.railway.app` with `alkisaanfoods-production.up.railway.app` (or `api.alkissanfoods.com`) in:
-     - `frontend/public/lp/assistant.js` and `chrome.js`;
-     - also `akp3/` and `gen/mkchrome.py`, then rebuild;
-     - the Next pages' `NEXT_PUBLIC_API_URL` defaults (diet-plan, login, ProfileCard, checkout, user/dashboard, stores, products);
-     - and set `NEXT_PUBLIC_API_URL` in Vercel → Settings → Environment Variables.
-   - Then run a full live test: order, chat order, diet plan with PDF, login, profile, stores, visitor counter.
+5. **Website points to the new backend (done 18 Dec 2026):** all code uses `https://alkisaanfoods-production.up.railway.app`. Still to do: custom domain `api.alkissanfoods.com` on Railway + CNAME at Hostinger (domain is on Hostinger, Al Kissan Gmail).
 6. **Gemini (optional):** the owner adds `GEMINI_API_KEY` from the Al Kissan Google account in Railway.
 7. **Backups:** after the switch, take a database backup (.sql) and send it to the owner. Keep `docs/WEBSITE-BACKUP.md` up to date.
-8. **Clean-up:** `backend/scripts/copyFromOld.js` is no longer used (fresh start) and can be deleted.
+8. **Clean-up:** done; the old copy script was removed.
 
 ## 10. Owner's message history (short)
 
