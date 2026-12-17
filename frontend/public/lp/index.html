@@ -90,7 +90,7 @@ html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="in"><div class="lg3"><img src="/lp/img/logo-intro.png" alt="" width="180" height="150"></div><span class="nm">AL KISSAN FOODS<sup class="tm">TM</sup></span><small>Pakistan&#39;s First Sugar Free Multigrain Atta</small><i></i>
-<blockquote class="ayah" lang="ar"><p class="ar" dir="rtl">وَأَوْفُوا الْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا، وَكُلُوا مِمَّا رَزَقَكُمُ اللَّهُ حَلَالًا طَيِّبًا، وَاللَّهُ خَيْرُ الرَّازِقِينَ</p><p class="tr ur" lang="ur" dir="rtl">اور جب ناپ کر دو تو پورا ناپو اور سیدھی ترازو سے تولو، یہی بہتر ہے اور انجام کے لحاظ سے بھی اچھا ہے۔ اور اللہ نے جو حلال اور پاکیزہ رزق تمہیں دیا ہے، اس میں سے کھاؤ۔ اور اللہ سب سے بہتر رزق دینے والا ہے۔</p><p class="tr" lang="en">&ldquo;Give full measure when you measure, and weigh with a straight balance; that is better and best in the end. Eat of the lawful and good things Allah has provided for you. And Allah is the best of providers.&rdquo;</p><cite>Surah Bani Israel 17:35 · Surah Al-Ma&#39;idah 5:88 · Surah Al-Jumu&#39;ah 62:11<br>سورۃ بنی اسرائیل 35 · سورۃ المائدہ 88 · سورۃ الجمعہ 11</cite><span class="ihint">Tap to stop and read · tap again to continue</span></blockquote></div><div class="fringe"></div></div>
+<blockquote class="ayah" lang="ar"><p class="ar" dir="rtl">وَكُلُوا مِمَّا رَزَقَكُمُ اللَّهُ حَلَالًا طَيِّبًا، وَاللَّهُ خَيْرُ الرَّازِقِينَ</p><p class="tr ur" lang="ur" dir="rtl">اور اللہ نے جو حلال اور پاکیزہ رزق تمہیں دیا ہے، اس میں سے کھاؤ۔ اور اللہ سب سے بہتر رزق دینے والا ہے۔</p><p class="tr" lang="en">&ldquo;Eat of the lawful and good things Allah has provided for you. And Allah is the best of providers.&rdquo;</p><cite>Surah Al-Ma&#39;idah 5:88 · Surah Al-Jumu&#39;ah 62:11<br>سورۃ المائدہ، آیت 88 · سورۃ الجمعہ، آیت 11</cite><span class="ihint">Tap to stop and read · tap again to continue</span></blockquote></div><div class="fringe"></div></div>
 
 <style>.tbl{display:flex;align-items:center;gap:10px;min-width:0}
 .visits{display:inline-flex;align-items:center;gap:6px;flex:none;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:600 12px Inter,sans-serif;white-space:nowrap}
@@ -244,16 +244,17 @@ html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 @keyframes lgsd{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.8);opacity:.55}}
 @keyframes lgsh{to{transform:translateX(120%)}}
 @keyframes nmin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-height:520px) and (orientation:landscape){#intro .in{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 24px;text-align:left;max-width:900px}#intro .lg3{grid-row:span 3;width:120px;height:100px;margin:0}#intro .nm{font-size:22px}#intro i{margin:6px 0 0}#intro .ayah{grid-column:1/-1;margin-top:8px;padding:6px 0;text-align:center}#intro .ayah .ar{font-size:20px;line-height:1.6}#intro .ayah .tr{font-size:12px;margin-top:2px}#intro .ayah .tr.ur{font-size:13px;line-height:1.8}}
 @keyframes ayz{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @keyframes il{from{transform:scaleX(0)}}
 #intro .ayah{margin:22px auto 0;max-width:560px;padding:14px 18px;border-top:1px solid rgba(245,197,24,.35);border-bottom:1px solid rgba(245,197,24,.35);opacity:0;animation:ayz 1.1s 1.5s cubic-bezier(.2,.8,.2,1) forwards;letter-spacing:0;transform-origin:center}
-#intro .ayah .ar{margin:0;font:700 clamp(19px,2.4vw,28px)/1.75 Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;color:#f5c518;text-shadow:0 4px 16px rgba(0,0,0,.4)}
+#intro .ayah .ar{margin:0;font:700 clamp(22px,2.6vw,32px)/1.8 Amiri,'Noto Naskh Arabic','Traditional Arabic',serif;color:#f5c518;text-shadow:0 4px 16px rgba(0,0,0,.4)}
 #intro .ayah .tr{margin:6px 0 0;font:500 clamp(12px,1.3vw,15px)/1.6 Inter,sans-serif;color:#e4e9ff}
 #intro .ayah .tr.ur{font:500 clamp(14px,1.5vw,17px)/2 'Noto Nastaliq Urdu',serif}
 #intro .ihint{display:block;margin-top:10px;font:600 11px Inter,sans-serif;letter-spacing:.04em;color:#c9d3f7;opacity:.8}
 #intro.hold .ihint{color:#f5c518}
 #intro .ayah cite{display:block;margin-top:6px;font:600 11.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#9fb0ea}
-@media(max-width:600px){#intro .ayah{margin-top:12px;padding:8px 4px}#intro .ayah .ar{font-size:18px}#intro .ayah .tr{font-size:12px}#intro .ayah .tr.ur{font-size:13px;line-height:1.9}#intro .lg3{width:130px;height:108px;margin-bottom:10px}#intro .nm{font-size:22px}#intro i{margin-top:12px}}
+@media(max-width:600px){#intro .ayah{margin-top:12px;padding:8px 4px}#intro .ayah .ar{font-size:22px}#intro .ayah .tr{font-size:12px}#intro .ayah .tr.ur{font-size:13px;line-height:1.9}#intro .lg3{width:130px;height:108px;margin-bottom:10px}#intro .nm{font-size:22px}#intro i{margin-top:12px}}
 
 @media (prefers-reduced-motion:reduce){#intro .lg3,#intro .nm,#intro small,#intro i{animation:none}#intro{transition-duration:.01s}}
 @media(max-width:600px){#intro .lg3{width:150px;height:125px}#intro{background-size:auto}}
