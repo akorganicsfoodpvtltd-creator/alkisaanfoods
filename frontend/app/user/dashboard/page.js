@@ -15,7 +15,7 @@ export default function DashboardPage() {
     const token = localStorage.getItem("authToken");
 
     if (!token) {
-      router.push("/");
+      router.push("/login");
       return;
     }
 
@@ -26,7 +26,7 @@ export default function DashboardPage() {
       // ✅ Token expire check
       if (payload.exp * 1000 < Date.now()) {
         localStorage.removeItem("authToken");
-        router.push("/");
+        router.push("/login");
         return;
       }
 
@@ -41,7 +41,7 @@ export default function DashboardPage() {
     } catch (e) {
       console.error("Token decode error:", e);
       localStorage.removeItem("authToken");
-      router.push("/");
+      router.push("/login");
     }
   }, []);
 
