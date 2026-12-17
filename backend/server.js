@@ -17,6 +17,7 @@ import visitsRoutes from './routes/visits.js';
 import aiRoutes from './routes/ai.js';
 import dietRoutes from './routes/diet.js';
 import profileRoutes from './routes/profile.js';
+import { copyFromOld, migrateState } from './scripts/copyFromOld.js';
 import "./config/passport.js";
 
 dotenv.config();
@@ -72,6 +73,8 @@ app.use('/api/visits', visitsRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/diet-plan', dietRoutes);
 app.use('/api/profile', profileRoutes);
+// moving to the new Railway account: shows only table names and row counts
+app.get('/api/migrate-status', (req, res) => res.json({ ...migrateState, enabled: !!process.env.OLD_DATABASE_URL }));
 
 // HEALTH CHECK
 app.get('/api/health', (req, res) => {
@@ -96,6 +99,7 @@ initDatabase().then(() => {
 // START SERVER
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, '0.0.0.0', () => {
+  if (process.env.OLD_DATABASE_URL) setTimeout(() => copyFromOld(), 5000);
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`✅ Server running on http://localhost:${PORT}`);
   console.log(`✅ Health check: http://localhost:${PORT}/api/health`);
