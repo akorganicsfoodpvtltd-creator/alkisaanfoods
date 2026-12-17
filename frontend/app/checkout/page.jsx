@@ -41,6 +41,26 @@ export default function CheckoutPage() {
     saveInfo: false,
   });
 
+  // Fill the form from the Al Kissan login (name, email) and the details saved at the last order
+  useEffect(() => {
+    try {
+      const pf = JSON.parse(localStorage.getItem("ak-profile") || "{}") || {};
+      let tk = {};
+      const t = localStorage.getItem("authToken");
+      if (t) tk = JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      const full = (pf.n || tk.name || "").trim().split(/\s+/);
+      setFormData((o) => ({
+        ...o,
+        firstName: o.firstName || full[0] || "",
+        lastName: o.lastName || full.slice(1).join(" "),
+        email: o.email || tk.email || "",
+        phone: o.phone || pf.ph || "",
+        city: o.city || pf.c || "",
+        address: o.address || pf.a || "",
+      }));
+    } catch {}
+  }, []);
+
   // ✅ Fetch cart with auth headers
   useEffect(() => {
     const fetchCart = async () => {
@@ -250,6 +270,7 @@ export default function CheckoutPage() {
 
       if (orderResult.success) {
         setOrderId(orderResult.orderId);
+        try { localStorage.setItem("ak-profile", JSON.stringify({ n: `${formData.firstName} ${formData.lastName}`.trim(), ph: formData.phone, c: formData.city, a: formData.address })); } catch {}
         sendToWhatsApp(orderResult.orderId || `WEB-${Date.now().toString().slice(-6)}`);
         setEmailStatus({
           sent: true,
