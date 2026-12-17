@@ -5,7 +5,7 @@
   var me = document.currentScript;
   var STORES_URL = (me && me.dataset.stores) || 'stores.json';
   var LOGO = (me && me.dataset.logo) || 'img/logo.webp';
-  var API = 'https://alkisaanfoods-production-34db.up.railway.app';
+  var API = 'https://alkisaanfoods-production.up.railway.app';
   var WA = '923004809083';
   var PHONE = '0300-4809083';
 
