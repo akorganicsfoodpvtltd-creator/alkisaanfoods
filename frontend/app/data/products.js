@@ -6,7 +6,7 @@ export const products = [
     img: "/slide1.png",
 
     description: `
-Al Kissan Foods Provides Al Kissan Multigrain Flour 2.5KG.
+Al Kissan Foods™ Provides Al Kissan Multigrain Flour 2.5KG.
 
 Al Kissan Multigrain Flour:
 الکِسان ملٹی گرِین آٹا 9 قدرتی اجزاء (گندم، مکئی، مورننگا، قنواہ، السی، جوار، باجرا، جوء اور کالے چنے) سے تیار کیا جاتا ہے۔
@@ -46,7 +46,7 @@ Al Kissan Multigrain Flour:
     img: "/slide2.png",
 
     description: `
-Al Kissan Foods Provides Al Kissan Gluten Free Flour 2KG.
+Al Kissan Foods™ Provides Al Kissan Gluten Free Flour 2KG.
 
 Al Kissan Gluten Free Flour:
 الکِسان گلوٹین فری آٹا 8 قدرتی اجزاء (چاول، مکئی، مورننگا، قنواہ، السی، جوار، باجرا اور کالے چنے) سے تیار کیا جاتا ہے۔
