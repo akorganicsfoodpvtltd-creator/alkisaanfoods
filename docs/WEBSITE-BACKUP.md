@@ -154,3 +154,13 @@ Prices and benefits are in the `BAGS` list near the bottom of `lp/index.html`.
 - Download: POST /api/diet-plan/pdf with form fields ref + phone (must match the form's WhatsApp number). The diet page shows "Download My Diet Plan (PDF)" right after submit, and a "Download it again" box (plan number + WhatsApp number).
 - If the upload or plan fails, WhatsApp opens with all details so nothing is lost.
 - Live test on 15 Dec: plan DP-1512-2634 (name "TEST Claude (ignore)", phone 03000000001) is a test row.
+
+## Update 17 Dec 2026
+- Intro: plain PNG logo rises from below; ayat Al-Ma'idah 5:88 + Al-Jumu'ah 62:11 with Urdu/English translation; auto lifts after ~7 s, tap to pause, tap again to continue. Fitted for portrait, landscape and desktop.
+- Hero slogan: "صحت، شفا اور غذا ایک ساتھ" / "Health, Healing and Nutrition, All in One"; "Soft Rotti"; Google title "Al Kissan Foods | Sehat, Shifa aur Ghiza Ek Saath – Sugar Free Multigrain Atta".
+- TM after "Al Kissan Foods" everywhere, ® after "AK Organics Food Pvt. Ltd"; footer: brand of AK Organics Food Pvt. Ltd®, registered with SECP.
+- Certificates flip instantly; back shows AK Organics Food Pvt. Ltd® and "Status: Active".
+- Mobile top bar in one line; social order FB, Instagram, YouTube, TikTok, Threads, Pinterest, Snapchat, location.
+- Login (/login): Google or email code; menu link "Login" / "My Account". My Account (/user/dashboard): profile card (photo upload, name, phone, city, address) via backend /api/profile (table customer_profiles, photos in Cloudinary "profiles"), then orders. Saved details fill order forms and checkout.
+- Distribution form: quantities can never go below the minimum (5/10/5/10 bags).
+- Not done yet: Apple and Facebook login (need company developer accounts); GEMINI_API_KEY in Railway.
