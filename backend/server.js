@@ -16,6 +16,7 @@ import emailRouter from './routes/email.js';
 import visitsRoutes from './routes/visits.js';
 import aiRoutes from './routes/ai.js';
 import dietRoutes from './routes/diet.js';
+import profileRoutes from './routes/profile.js';
 import "./config/passport.js";
 
 dotenv.config();
@@ -70,6 +71,7 @@ app.use('/api/orders', ordersRoutes);
 app.use('/api/visits', visitsRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/diet-plan', dietRoutes);
+app.use('/api/profile', profileRoutes);
 
 // HEALTH CHECK
 app.get('/api/health', (req, res) => {
