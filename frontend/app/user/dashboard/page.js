@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import ProfileCard from "@/components/ProfileCard";
 
 const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api`;
 
@@ -55,27 +56,24 @@ export default function DashboardPage() {
       });
       const data = await res.json();
       if (res.ok) setOrders(data.orders || []);
-      else alert(data.message || "Failed to load orders");
+      // no orders to show
     } catch (err) {
       console.error(err);
-      alert("Error fetching orders");
+      // orders could not be loaded; the page still shows the profile
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading) return <p className="p-6 text-center">Loading orders...</p>;
+  if (loading) return <p className="p-6 text-center">Loading your account…</p>;
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
-      {/* ✅ User ka naam dikhao */}
       {user && (
-        <div className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-          <p className="font-semibold text-green-800">
-            Welcome, {user.name || user.email}!
-          </p>
-          <p className="text-sm text-green-600">{user.email}</p>
-        </div>
+        <ProfileCard
+          user={user}
+          onLogout={() => { localStorage.removeItem("authToken"); window.location.href = "/login"; }}
+        />
       )}
 
       <h1 className="text-2xl font-bold mb-6">My Orders</h1>
