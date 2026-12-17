@@ -3,6 +3,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import crypto from "crypto";
 import db from "../config/db.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -88,6 +89,21 @@ export const schemaState = { done: false, error: null, seeded: {} };
 export async function ensureSchema() {
   try {
     for (const sql of TABLES) await db.query(sql);
+
+    // Login secret: if Railway has no JWT_SECRET, make one once and keep it in the database
+    await db.query("CREATE TABLE IF NOT EXISTS app_settings (k VARCHAR(64) PRIMARY KEY, v TEXT)");
+    if (!process.env.JWT_SECRET) {
+      const [[row]] = await db.query("SELECT v FROM app_settings WHERE k = 'jwt_secret'");
+      let secret = row?.v;
+      if (!secret) {
+        secret = crypto.randomBytes(48).toString("hex");
+        await db.query("INSERT IGNORE INTO app_settings (k, v) VALUES ('jwt_secret', ?)", [secret]);
+        const [[again]] = await db.query("SELECT v FROM app_settings WHERE k = 'jwt_secret'");
+        secret = again.v;
+      }
+      process.env.JWT_SECRET = secret;
+      schemaState.jwt = "from database";
+    } else schemaState.jwt = "from Railway";
 
     const [[p]] = await db.query("SELECT COUNT(*) AS n FROM products");
     if (p.n === 0) {
