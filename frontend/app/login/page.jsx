@@ -139,7 +139,7 @@ export default function LoginPage() {
           </>
         )}
         {msg.t && <p role="status" className={`mt-4 rounded-xl p-3 text-sm ${msg.ok ? "bg-[#e9f9ee] text-[#14532d]" : "bg-[#fde8e8] text-[#9b1c1c]"}`}>{msg.t}</p>}
-        <p className="mt-6 text-center text-xs text-gray-500">By continuing you agree to share your name and email with Al Kissan Foods for orders and updates.</p>
+        <p className="mt-6 text-center text-xs text-gray-500">By continuing you agree to share your name and email with Al Kissan Foods™ for orders and updates.</p>
       </div>
     </main>
   );
