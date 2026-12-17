@@ -22,6 +22,8 @@ passport.use(
           });
         }
 
+        // keep the Google name and picture for the login token (profile page shows them)
+        if (user) user = { ...user, displayName: profile.displayName, picture: profile.photos?.[0]?.value || "" };
         done(null, user);
       } catch (err) {
         done(err, null);
