@@ -241,9 +241,12 @@ ak-top{display:block;min-height:40px;background:#1b2a6b}ak-header{display:block;
 <script>
 const df=document.getElementById('df'),R=[['Multigrain 5 KG',1600,'q1'],['Multigrain 2.5 KG',850,'q2'],['Gluten Free 2 KG',950,'q3'],['Barley 1 KG',330,'q4']];
 function tot(){let t=0;R.forEach(([n,r,k])=>t+=(+df[k].value||0)*r);document.getElementById('tot').textContent='First order total at wholesale rates: Rs '+t.toLocaleString('en-PK');return t}
+// minimum bags can never go lower: anything below the minimum becomes the minimum
+function clampQ(i){const m=+i.min||0;let v=Math.floor(+i.value);if(!v||v<m)v=m;if(v>99999)v=99999;i.value=v;tot()}
+['q1','q2','q3','q4'].forEach(k=>{const i=df[k];i.step=1;i.addEventListener('change',()=>clampQ(i));i.addEventListener('blur',()=>clampQ(i));i.addEventListener('keydown',e=>{if(e.key==='-'||e.key==='e'||e.key==='.')e.preventDefault()})});
 df.addEventListener('input',tot);tot();
 document.getElementById('printBtn').addEventListener('click',()=>window.print());
-df.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(df);
+df.addEventListener('submit',e=>{e.preventDefault();['q1','q2','q3','q4'].forEach(k=>clampQ(df[k]));const f=new FormData(df);
   const lines=R.map(([n,r,k])=>`${n}: ${f.get(k)} bags × Rs ${r}`).join('\n');
   const t=`*AL KISSAN DISTRIBUTION AGREEMENT FORM*\n\nName: ${f.get('name')}\nCNIC: ${f.get('cnic')}\nBusiness: ${f.get('biz')}\nNTN/STRN: ${f.get('ntn')||'-'}\nAddress: ${f.get('addr')}\nCity: ${f.get('city')}\nAreas: ${f.get('area')||'-'}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')||'-'}\nType: ${f.get('type')}\nShops supplied: ${f.get('shops')}\n\n*First order*\n${lines}\nTotal: Rs ${tot().toLocaleString('en-PK')}\n\nI have read and agree to the Al Kissan distribution agreement terms (minimum 10 bags of each product, delivery by NCS Cargo, payment to Meezan Bank on booking slip).`;
   try{if(window.fbq)fbq('track','Lead');if(window.gtag)gtag('event','generate_lead',{form:'distribution'})}catch(e){}
