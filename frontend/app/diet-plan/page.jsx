@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FaWhatsapp, FaCopy, FaCheck, FaLeaf, FaUserMd, FaClipboardList, FaUniversity } from "react-icons/fa";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 const FEE = 2000;
 const BANK = {
   bank: "Meezan Bank",
