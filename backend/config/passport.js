@@ -2,6 +2,7 @@ import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import { findByGoogleId, createGoogleUser } from "../models/User.js";
 
+if (process.env.GOOGLE_CLIENT_ID) {
 passport.use(
   new GoogleStrategy(
     {
@@ -31,3 +32,6 @@ passport.use(
     }
   )
 );
+} else {
+  console.warn("⚠️ GOOGLE_CLIENT_ID not set: Google login is off until it is added.");
+}
