@@ -14,12 +14,12 @@ export default function Products() {
   if (products.length === 0) return <p>Loading products...</p>;
 
   return (
-    <div className="p-10">
+    <div className="p-5 sm:p-10">
       <h1 className="text-3xl font-bold mb-6">Our Products</h1>
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {products.map((p) => (
           <div key={p.id} className="border p-4 shadow rounded">
-            <img src={p.image} alt={p.name} className="w-full h-48 object-cover" />
+            <img src={p.image} alt={p.name} className="w-full h-56 object-contain" />
             <h2 className="font-bold mt-3">{p.name}</h2>
             <p>{p.description}</p>
           </div>
