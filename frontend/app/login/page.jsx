@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FaGoogle, FaEnvelope, FaUserCircle } from "react-icons/fa";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 function readToken(t) {
   try {
