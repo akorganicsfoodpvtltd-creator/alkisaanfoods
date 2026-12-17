@@ -5,9 +5,9 @@ export default function Products() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-   fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/products`)
+   fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app"}/api/products`)
       .then((res) => res.json())
-      .then((data) => setProducts(data))
+      .then((data) => setProducts(Array.isArray(data) ? data : (data.products || data.data || [])))
       .catch((err) => console.error(err));
   }, []);
 
