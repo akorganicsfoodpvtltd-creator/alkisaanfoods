@@ -4,7 +4,7 @@ import { products as localProducts } from "../../data/products";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://alkisaanfoods-production-34db.up.railway.app";
+  "https://alkisaanfoods-production.up.railway.app";
 
 // Same slug rule that ProductsSection uses for its links
 const toSlug = (name = "") => name.replace(/\s+/g, "-").toLowerCase();
