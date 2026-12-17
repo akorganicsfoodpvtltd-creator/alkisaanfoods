@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft, FiCheck, FiLock, FiTruck, FiShield, FiLoader, FiX, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 // ✅ Helper — token + sessionId headers
 const getAuthHeaders = (includeContentType = false) => {
