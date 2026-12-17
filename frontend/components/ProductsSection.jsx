@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 // ✅ sessionId localStorage mein store karo (cross-domain ke liye)
 const getOrCreateSessionId = () => {

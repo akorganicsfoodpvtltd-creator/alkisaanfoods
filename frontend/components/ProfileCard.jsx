@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 // Customer profile: Google picture + name come in from the Gmail login;
 // the customer can change picture, name, phone, city and address and save them for next orders.

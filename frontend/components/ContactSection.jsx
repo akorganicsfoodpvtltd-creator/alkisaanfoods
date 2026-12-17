@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FiUser, FiMail, FiMessageSquare, FiSend, FiCheckCircle } from "react-icons/fi";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({

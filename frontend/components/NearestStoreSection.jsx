@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { FaMapMarkerAlt, FaPhoneAlt, FaDirections, FaCrosshairs, FaSearch, FaStore } from "react-icons/fa";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production-34db.up.railway.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://alkisaanfoods-production.up.railway.app";
 
 // Distance in km between two points (haversine)
 function km(a, b) {
