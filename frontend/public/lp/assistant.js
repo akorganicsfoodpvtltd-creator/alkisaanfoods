@@ -190,7 +190,12 @@
     var l = flow.l;
     say(L(l, 'Theek hai. Aur koi atta add karna hai?', 'Done. Add another Al Kissan atta?', 'ٹھیک ہے۔ اور کوئی آٹا شامل کرنا ہے؟'));
     acts([{ t: L(l, '➕ Aur Add Karein', '➕ Add More', '➕ اور شامل کریں'), run: function () { flow.step = 'product'; startOrderKeep(); } },
-          { t: L(l, '✅ Bas, Aage Chalein', '✅ That\'s All', '✅ بس، آگے چلیں'), c: 'rd', run: function () { flow.step = 'name'; say(L(l, 'Apna naam likhein:', 'Your name please:', 'اپنا نام لکھیں:')); input.focus(); } }]);
+          { t: L(l, '✅ Bas, Aage Chalein', '✅ That\'s All', '✅ بس، آگے چلیں'), c: 'rd', run: function () {
+            var pf = profile();
+            if (pf.n && pf.ph && pf.c && pf.a) { flow.name = pf.n; flow.phone = pf.ph; flow.city = pf.c; flow.addr = pf.a; say(L(l, 'Aap ki saved maloomat istemal kar raha hoon: ', 'Using your saved details: ', 'آپ کی محفوظ معلومات استعمال کر رہا ہوں: ') + esc(pf.n + ', ' + pf.ph + ', ' + pf.c)); return finishOrder(); }
+            flow.step = 'name'; if (pf.n) { flow.name = pf.n; flow.step = 'phone'; say(L(l, 'Naam: ', 'Name: ', 'نام: ') + esc(pf.n) + '\n' + L(l, 'Phone / WhatsApp number:', 'Phone / WhatsApp number:', 'فون / واٹس ایپ نمبر:')); }
+            else say(L(l, 'Apna naam likhein:', 'Your name please:', 'اپنا نام لکھیں:'));
+            input.focus(); } }]);
   }
   function startOrderKeep() {
     var l = flow.l;
@@ -202,7 +207,7 @@
     if (flow.step === 'name') { flow.name = v; flow.step = 'phone'; say(L(l, 'Phone / WhatsApp number:', 'Phone / WhatsApp number:', 'فون / واٹس ایپ نمبر:')); return; }
     if (flow.step === 'phone') { if (v.replace(/\D/g, '').length < 10) { say(L(l, 'Sahi phone number likhein (03XX-XXXXXXX).', 'Please type a correct phone number (03XX-XXXXXXX).', 'درست فون نمبر لکھیں (03XX-XXXXXXX)۔')); return; } flow.phone = v; flow.step = 'city'; say(L(l, 'Shehar:', 'City:', 'شہر:')); return; }
     if (flow.step === 'city') { flow.city = v; flow.step = 'addr'; say(L(l, 'Poora pata (ghar / gali / area):', 'Full address (house / street / area):', 'مکمل پتہ (گھر / گلی / علاقہ):')); return; }
-    if (flow.step === 'addr') { flow.addr = v; return finishOrder(); }
+    if (flow.step === 'addr') { flow.addr = v; saveProfile({ n: flow.name, ph: flow.phone, c: flow.city, a: flow.addr }); return finishOrder(); }
     if (flow.step === 'product' || flow.step === 'more') { flow = null; return reply(text); }
   }
   function finishOrder() {
@@ -476,6 +481,17 @@
   var os2 = document.createElement('style'); os2.textContent = ocss; document.head.appendChild(os2);
   var ov = document.createElement('div'); ov.className = 'ako'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Order Al Kissan atta');
   document.body.appendChild(ov);
+  /* saved customer details: from the Al Kissan login (name, email) + the last order on this phone */
+  function profile() {
+    var p = {};
+    try { p = JSON.parse(localStorage.getItem('ak-profile') || '{}') || {}; } catch (e) {}
+    try {
+      var t = localStorage.getItem('authToken');
+      if (t) { var j = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); if (!j.exp || j.exp * 1000 > Date.now()) { if (!p.n && j.name) p.n = j.name; p.email = j.email; } }
+    } catch (e) {}
+    return p;
+  }
+  function saveProfile(v) { try { localStorage.setItem('ak-profile', JSON.stringify(v)); } catch (e) {} }
   function orderForm(pre) {
     ov.innerHTML = '<div class="ako-c"><button class="ako-x" type="button" aria-label="Close">×</button>' +
       '<h3>Order Al Kissan Atta</h3><p>Free delivery all over Pakistan · Cash On Delivery. Your order comes to us on WhatsApp.</p>' +
@@ -494,6 +510,8 @@
     ov.querySelectorAll('.ako-q button').forEach(function (b) { b.addEventListener('click', function () { var i = q(b.dataset.k); i.value = Math.max(0, (parseInt(i.value, 10) || 0) + (+b.dataset.d)); tot(); }); });
     ov.querySelectorAll('.ako-q input').forEach(function (i) { i.addEventListener('input', tot); });
     ov.querySelector('.ako-x').addEventListener('click', closeOrder);
+    var pf = profile();
+    [['n', pf.n], ['ph', pf.ph], ['c', pf.c], ['a', pf.a]].forEach(function (x) { if (x[1]) ov.querySelector('[name="' + x[0] + '"]').value = x[1]; });
     ov.querySelector('#akoGo').addEventListener('click', function () {
       var f = function (n) { return (ov.querySelector('[name="' + n + '"]').value || '').trim(); };
       var t = tot(), err = ov.querySelector('#akoE');
@@ -507,6 +525,7 @@
         'Name: ' + f('n') + '\nPhone: ' + f('ph') + '\nCity: ' + f('c') + '\nAddress: ' + f('a') + (f('nt') ? '\nNote: ' + f('nt') : '') +
         '\n\nPlease confirm my order.';
       window.open(wa(msg), '_blank');
+      saveProfile({ n: f('n'), ph: f('ph'), c: f('c'), a: f('a') });
       try { if (window.fbq) fbq('track', 'Lead', { value: t, currency: 'PKR' }); if (window.gtag) gtag('event', 'generate_lead', { value: t, currency: 'PKR' }); } catch (e) {}
       ov.querySelector('.ako-c').innerHTML = '<button class="ako-x" type="button" aria-label="Close">×</button><div class="ako-ok"><div class="tick">✓</div><h3>Order Ready On WhatsApp</h3>' +
         '<p>Your order number is <code>' + id + '</code></p><p>WhatsApp has opened with your order. Please press <b>Send</b> there. Our team will confirm your order on WhatsApp or by call.</p>' +
