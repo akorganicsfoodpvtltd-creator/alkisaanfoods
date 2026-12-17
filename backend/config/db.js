@@ -12,7 +12,8 @@ const db = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ssl: { rejectUnauthorized: false },  // ← Railway ke liye zaroori
+  // SSL for the public Railway address; set DB_SSL=false when using the private address (mysql.railway.internal)
+  ...(process.env.DB_SSL === "false" ? {} : { ssl: { rejectUnauthorized: false } }),
 });
 
 console.log("✅ MySQL Pool Created");
