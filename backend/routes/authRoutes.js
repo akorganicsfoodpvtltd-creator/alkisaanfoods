@@ -46,7 +46,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
-    failureRedirect: `${process.env.FRONTEND_URL}/?error=login_failed`
+    failureRedirect: `${process.env.FRONTEND_URL}/login?error=login_failed`
   }),
   (req, res) => {
     try {
@@ -97,7 +97,7 @@ router.get(
       if (isAdmin) {
         return res.redirect(`${process.env.FRONTEND_URL}/admin/dashboard?token=${token}`);
       } else {
-        return res.redirect(`${process.env.FRONTEND_URL}/?token=${token}`);
+        return res.redirect(`${process.env.FRONTEND_URL}/login?token=${token}`);
       }
 
     } catch (err) {
