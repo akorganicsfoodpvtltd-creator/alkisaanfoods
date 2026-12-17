@@ -322,7 +322,7 @@ html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
 @media(max-width:600px){.g{width:112px}.g img{width:92px;height:92px}}
 </style>
 <section class="band" aria-label="Natural grains" style="padding-bottom:48px">
-  <div class="wrap"><div class="sh"><div><p class="kick">Inside every pack</p><div class="urh"><h2>Nine Natural Grains, Milled Together</h2><p class="ur">قدرتی اجزاء، صحت مند زندگی</p></div><p>Al Kissan Multigrain Atta is made from 9 natural grains: wheat, corn, moringa, quinoa, flaxseed, sorghum, millet, barley and black chickpeas. Gluten Free Atta has its own wheat-free blend of 8: rice, corn, moringa, quinoa, flaxseed, sorghum, millet and black chickpeas.</p></div></div></div>
+  <div class="wrap"><div class="sh"><div><p class="kick">Inside every pack</p><div class="urh"><h2>All Grains Used In Al Kissan Multigrain, Barley &amp; Gluten Free Flour</h2><p class="ur">قدرتی اجزاء، صحت مند زندگی</p></div><p>Al Kissan Multigrain Atta is made from 9 natural grains: wheat, corn, moringa, quinoa, flaxseed, sorghum, millet, barley and black chickpeas. Gluten Free Atta has its own wheat-free blend of 8: rice, corn, moringa, quinoa, flaxseed, sorghum, millet and black chickpeas. Barley Flour is 100% barley. <b>Tap any grain</b> to read its benefits, nutrition and who should eat it. <a href="/grains" style="color:#c8102e;font-weight:700">See all grains →</a></p><p class="ur" style="margin:6px 0 0">کسی بھی اناج پر کلک کریں اور اس کے فائدے، غذائیت اور مکمل تفصیل پڑھیں۔</p></div></div></div>
   <div class="gmq"><div class="gtrack" id="grainTrack"></div></div>
 </section>
 
@@ -640,12 +640,12 @@ if(matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=
   stage.addEventListener('pointerleave',()=>{bag.style.transform=''})}
 
 /* grains strip */
-const GR=[['wheat','Wheat','گندم'],['corn','Corn','مکئی'],['moringa','Moringa','مورنگا'],['quinoa','Quinoa','قنواہ'],['flaxseed','Flaxseed','السی'],['sorghum','Sorghum','جوار'],['millet','Millet','باجرا'],['barley','Barley','جو'],['blackchickpeas','Black Chickpeas','کالے چنے']];
-const gh=GR.map(([k,e,u])=>`<div class="g"><img src="/lp/grain/${k}.webp" alt="${e}"><b>${e}</b><span class="ur">${u}</span></div>`).join('');
+const GR=[['wheat','Wheat','گندم'],['corn','Corn','مکئی'],['moringa','Moringa','مورنگا'],['quinoa','Quinoa','قنواہ'],['flaxseed','Flaxseed','السی'],['sorghum','Sorghum','جوار'],['millet','Millet','باجرا'],['barley','Barley','جو'],['blackchickpeas','Black Chickpeas','کالے چنے'],['rice','Rice','چاول']];
+const gh=GR.map(([k,e,u])=>`<a class="g" href="/grains/${k}" style="text-decoration:none;color:inherit"><img src="/lp/grain/${k}.webp" alt="${e}"><b>${e}</b><span class="ur">${u}</span><small style="font:600 12px Inter;color:#c8102e">Read more →</small></a>`).join('');
 $('grainTrack').innerHTML=gh+gh;
 /* a grain turns in 3D one after another, and on hover or tap */
 {const gs=[...document.querySelectorAll('#grainTrack .g')];let gi=0;if(!calm)setInterval(()=>{gs.forEach(x=>x.classList.remove('on'));const vis=gs.filter(x=>{const r=x.getBoundingClientRect();return r.left>innerWidth*.25&&r.right<innerWidth*.75});if(vis.length){vis[gi%vis.length].classList.add('on');gi++}},1600);
- $('grainTrack').addEventListener('click',e=>{const g=e.target.closest('.g');if(g)g.classList.toggle('on')})}
+ }
 
 /* stores */
 let STORES=[],city='All',me=null;
