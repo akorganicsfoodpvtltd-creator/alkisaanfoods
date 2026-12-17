@@ -35,7 +35,7 @@ app.use(cors({
     'https://www.alkissanfoods.com',
     'https://alkisaanfoods-gtsr.vercel.app',
     'https://www.alkisaanfoods-gtsr.vercel.app',
-    'https://alkisaanfoods-production-34db.up.railway.app', // ✅ Railway URL added
+    'https://alkisaanfoods-production.up.railway.app', // ✅ Railway URL added
     'http://localhost:3000',
     'http://localhost:3001',
   ],
