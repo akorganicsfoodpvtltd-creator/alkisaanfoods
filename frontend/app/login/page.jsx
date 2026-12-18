@@ -36,7 +36,8 @@ export default function LoginPage() {
       goAccount(readToken(t));
       return;
     }
-    if (q.get("error")) setMsg({ t: "Login did not finish. Please try again.", ok: false });
+    if (q.get("error") === "google_not_ready") setMsg({ t: "Google login is being set up. Please try the email code, or order on WhatsApp 0300-4809083.", ok: false });
+    else if (q.get("error")) setMsg({ t: "Login did not finish. Please try again.", ok: false });
     const saved = localStorage.getItem("authToken");
     const p = saved && readToken(saved);
     if (p) setUser(p);
