@@ -30,13 +30,33 @@ async function getProduct(slug) {
   }
 }
 
+const SITE = "https://alkissanfoods.com";
+
+// Keyword-rich name for search results, e.g. "Multigrain Atta (Sugar Free)"
+const seoName = (product) => {
+  const t = `${product.category || ""} ${product.name || ""}`.toLowerCase();
+  if (t.includes("gluten")) return `${product.name} – Gluten Free Atta`;
+  if (t.includes("barley")) return `${product.name} – Jau Ka Atta`;
+  if (t.includes("multigrain")) return `${product.name} – Sugar Free Multigrain Atta`;
+  return product.name;
+};
+
+const absImage = (src) => (!src ? `${SITE}/logo-square.png` : src.startsWith("http") ? src : `${SITE}${src}`);
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProduct(slug);
-  if (!product) return { title: "Product Not Found | Al Kissan Foods" };
+  if (!product) return { title: "Product Not Found | Al Kissan Foods", robots: { index: false } };
+  const info = findLocalInfo(product);
+  const price = Number(product.price);
+  const title = `${seoName(product)} | Al Kissan Foods`;
+  const description = `Buy ${product.name}${Number.isNaN(price) ? "" : ` for Rs ${price.toLocaleString("en-PK")}`} from Al Kissan Foods. Pure, natural flour, free delivery all over Pakistan and cash on delivery.`;
+  const image = absImage(product.image || info?.img);
   return {
-    title: `${product.name} | Al Kissan Foods`,
-    description: `${product.name} – pure, natural flour from Al Kissan Foods. Cash on Delivery all over Pakistan.`,
+    title,
+    description,
+    alternates: { canonical: `${SITE}/product/${slug}` },
+    openGraph: { title, description, url: `${SITE}/product/${slug}`, images: [{ url: image }], type: "website" },
   };
 }
 
@@ -59,8 +79,41 @@ export default async function ProductPage({ params }) {
   const description = product.description || info?.description || "";
   const price = Number(product.price);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: (description || `${product.name} by Al Kissan Foods`).trim().slice(0, 4900),
+    image: absImage(product.image || info?.img),
+    url: `${SITE}/product/${slug}`,
+    sku: String(product.id || slug),
+    brand: { "@type": "Brand", name: "Al Kissan" },
+    manufacturer: { "@type": "Organization", name: "AK Organics Food Pvt. Ltd", url: SITE },
+    ...(Number.isNaN(price)
+      ? {}
+      : {
+          offers: {
+            "@type": "Offer",
+            price: String(price),
+            priceCurrency: "PKR",
+            availability: "https://schema.org/InStock",
+            url: `${SITE}/product/${slug}`,
+            seller: { "@type": "Organization", name: "Al Kissan Foods" },
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "PKR" },
+              shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
+            },
+          },
+        }),
+  };
+
   return (
     <div className="px-6 md:px-16 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="flex flex-col md:flex-row gap-10">
         <div className="relative w-full md:w-96 h-96">
           <Image
