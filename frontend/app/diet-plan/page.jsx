@@ -338,7 +338,7 @@ export default function DietPlanPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#00794d] text-xl font-extrabold text-white" aria-hidden="true">M</span>
                   <div>
                     <p className="text-lg font-extrabold text-[#00794d]">{BANK.bank}</p>
-                    <p className="text-sm text-gray-600">Account title: <strong>{BANK.title}</strong></p>
+                    <p className="text-sm text-gray-600">Account title: <img src="/lp/img/ak-organics-128.webp" alt="AK Organics Food Pvt. Ltd logo" width="24" height="24" className="inline-block align-middle mr-1" /><strong>{BANK.title}</strong></p>
                   </div>
                 </div>
                 <p className="mt-4 text-sm text-gray-500">IBAN</p>
