@@ -34,8 +34,8 @@ Al Kissan Multigrain Flour:
     ],
 
     weights: [
-      { weight: "2.5kg", price: 1300 },
-      { weight: "5kg", price: 2000 },
+      { weight: "2.5kg", price: 1450 },
+      { weight: "5kg", price: 2450 },
     ],
   },
 
@@ -71,7 +71,7 @@ Al Kissan Gluten Free Flour:
       "#naturalfood",
     ],
 
-    weights: [{ weight: "2kg", price: 1200 }],
+    weights: [{ weight: "2kg", price: 1550 }],
   },
 
   {
@@ -101,6 +101,6 @@ Al Kissan Barley Flour:
       "#fiberfood",
     ],
 
-    weights: [{ weight: "1kg", price: 625 }],
+    weights: [{ weight: "1kg", price: 650 }],
   },
 ];
