@@ -40,3 +40,11 @@ export const protect = async (req, res, next) => {
     res.status(401).json({ message: "Token invalid" });
   }
 };
+
+// Only a logged-in admin may continue (used on routes that change products, stores or orders)
+export const adminOnly = (req, res, next) =>
+  protect(req, res, () => {
+    const em = String((req.user && req.user.email) || "").toLowerCase();
+    if (req.user && (req.user.role === "admin" || ["akorganicsfoodpvtltd@gmail.com", "akoranicsfoodpvtltd@gmail.com"].includes(em))) return next();
+    return res.status(403).json({ message: "Admin only" });
+  });
