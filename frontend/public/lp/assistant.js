@@ -160,15 +160,15 @@
         t.remove();
         say(esc(d.reply).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<b>$1</b>'));
         hist.push({ role: 'model', text: d.reply });
-        acts([{ t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: startOrder }, orderBtn(L(l, 'Team Se Baat', 'Talk To Our Team', 'ٹیم سے بات'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw)]);
+        acts([{ t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: startOrder }, orderBtn(L(l, 'WhatsApp Par Baat', 'Chat On WhatsApp', 'واٹس ایپ پر بات'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw)]);
       })
       .catch(function () { t.remove(); noAnswer(raw, l); });
   }
   function noAnswer(raw, l) {
-    say(L(l, 'Is sawal ka pakka jawab mere paas nahi. Al Kissan ki team WhatsApp par jawab degi: aap ka sawal saath bhej diya jayega.',
-      'I don\'t have an exact answer to that yet. The Al Kissan team will answer you on WhatsApp; your question goes with it.',
-      'اس سوال کا پکا جواب میرے پاس نہیں۔ الکسان کی ٹیم واٹس ایپ پر جواب دے گی، آپ کا سوال ساتھ بھیج دیا جائے گا۔'));
-    acts([orderBtn(L(l, 'Al Kissan Team Se Poochein', 'Ask The Al Kissan Team', 'الکسان ٹیم سے پوچھیں'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw), { t: 'Menu', run: function () { acts(MENU); } }]);
+    say(L(l, 'Main aap ko Al Kissan ke baare mein <b>sab kuch</b> bata sakta hoon: qeematein, har atte ke ajza aur fayde, 10 grains ki poori tafseel, certificates aur registration, qareebi store, delivery, wholesale aur order.\nNeeche se chunein ya chhota sa sawal likhein, maslan: <i>bajra ke fayde</i>, <i>sugar ke liye atta</i>, <i>2 bag 5kg chahiye</i>.',
+      'I can tell you <b>everything</b> about Al Kissan: prices, what is in each atta and its benefits, full details of all 10 grains, certificates and registration, the nearest store, delivery, wholesale and ordering.\nChoose below or ask a short question, for example: <i>benefits of millet</i>, <i>atta for sugar</i>, <i>I want 2 bags of 5 kg</i>.',
+      'میں آپ کو الکسان کے بارے میں <b>سب کچھ</b> بتا سکتا ہوں: قیمتیں، ہر آٹے کے اجزاء اور فائدے، 10 اناج کی مکمل تفصیل، سرٹیفکیٹ اور رجسٹریشن، قریبی سٹور، ڈیلیوری، ہول سیل اور آرڈر۔\nنیچے سے چنیں یا مختصر سوال لکھیں، مثلاً: <i>باجرے کے فائدے</i>، <i>شوگر کے لیے آٹا</i>، <i>2 بیگ 5 کلو چاہیے</i>۔'));
+    acts(MENU.concat([{ t: L(l, '🌾 Saare Grains', '🌾 All Grains', '🌾 تمام اناج'), href: '/grains' }, orderBtn(L(l, 'WhatsApp Par Baat', 'Chat On WhatsApp', 'واٹس ایپ پر بات'), 'Assalam-o-Alaikum, mera sawal hai: ' + raw)]));
   }
   /* ---- order inside the chat: product → quantity → name → phone → city → address → WhatsApp ---- */
   var OPC = [['mg5', 'Multigrain Atta 5 KG', 2450], ['mg25', 'Multigrain Atta 2.5 KG', 1450], ['gf', 'Gluten Free Atta 2 KG', 1550], ['barley', 'Barley Atta 1 KG', 650]];
@@ -295,9 +295,9 @@
       en: 'The <b>personal diet plan fee is Rs 2,000</b> (one-time). Fill the form at <b>/diet-plan</b>, pay to Meezan Bank (AK Organics Food Pvt. Ltd), and <b>attach the payment screenshot in the form</b>. The plan is made at once and you download it as a PDF.',
       ur: '<b>ذاتی ڈائٹ پلان کی فیس 2,000 روپے</b> (ایک دفعہ) ہے۔ ویب سائٹ پر <b>/diet-plan</b> فارم بھریں، میزان بینک (AK Organics Food Pvt. Ltd) میں فیس بھیجیں، اور ادائیگی کا <b>اسکرین شاٹ فارم میں ہی لگائیں</b>۔ پلان فوراً بن جاتا ہے اور ویب سائٹ سے PDF ڈاؤن لوڈ ہوتا ہے۔', a: ['diet'] },
     { n: [['kitne din', 'kitni der', 'how long', 'kab tak', 'کتنے دن', 'time lagta', 'waqt lagta'], ['deliver', 'delivery', 'ڈیلیوری', 'pohanch', 'پہنچ', 'order', 'آرڈر']],
-      ro: 'Order WhatsApp par confirm hone ke baad delivery ka <b>waqt aap ke shehar ke hisaab se</b> team batati hai. Delivery <b>free</b> hai aur payment <b>Cash On Delivery</b>.',
-      en: 'After your order is confirmed on WhatsApp, the team tells you the <b>delivery time for your city</b>. Delivery is <b>free</b> and payment is <b>Cash On Delivery</b>.',
-      ur: 'آرڈر واٹس ایپ پر کنفرم ہونے کے بعد ڈیلیوری کا <b>وقت آپ کے شہر کے حساب سے</b> ٹیم بتاتی ہے۔ ڈیلیوری <b>مفت</b> ہے اور ادائیگی <b>کیش آن ڈیلیوری</b>۔' },
+      ro: 'Order WhatsApp par confirm hote hi aap ko <b>delivery ka din</b> bata diya jata hai (shehar ke hisaab se). Delivery <b>free</b> hai aur payment <b>Cash On Delivery</b>.',
+      en: 'As soon as your order is confirmed on WhatsApp, you are told the <b>delivery day for your city</b>. Delivery is <b>free</b> and payment is <b>Cash On Delivery</b>.',
+      ur: 'آرڈر واٹس ایپ پر کنفرم ہوتے ہی آپ کو <b>ڈیلیوری کا دن</b> بتا دیا جاتا ہے (شہر کے حساب سے)۔ ڈیلیوری <b>مفت</b> ہے اور ادائیگی <b>کیش آن ڈیلیوری</b>۔' },
     { n: [['minimum', 'kam az kam', 'کم از کم', 'ek packet', '1 packet', 'one pack', 'single']], x: ['wholesale', 'distribut', 'ہول سیل'],
       ro: 'Ghar ke liye <b>1 packet</b> bhi mangwa sakte hain, free delivery ke saath. Kam az kam bag ki shart sirf <b>wholesale/distribution</b> ke liye hai.',
       en: 'For home you can order even <b>1 pack</b>, with free delivery. Minimum bag quantities apply only to <b>wholesale/distribution</b>.',
@@ -307,6 +307,23 @@
       en: '<b>Which atta is for whom?</b><ul><li><b>Multigrain (Sugar Free) Atta</b>: for sugar, weight, heart and BP care, and for the whole family. 9 grains, including wheat.</li><li><b>Gluten Free Atta</b>: for wheat/gluten allergy or celiac. No wheat, no barley.</li><li><b>Barley Atta</b>: for sugar control, weight and digestion; can be mixed with Multigrain.</li></ul>',
       ur: '<b>کون سا آٹا کس کے لیے؟</b><ul><li><b>ملٹی گرین (شوگر فری) آٹا</b>: شوگر، وزن، دل اور بلڈ پریشر کا خیال رکھنے والوں اور پورے گھر کے لیے۔ 9 اجزاء، گندم سمیت۔</li><li><b>گلوٹن فری آٹا</b>: گندم/گلوٹن الرجی یا سیلیک کے لیے۔ گندم اور جو نہیں۔</li><li><b>جو کا آٹا</b>: شوگر کنٹرول، وزن اور ہاضمے کے لیے، ملٹی گرین کے ساتھ ملا کر بھی۔</li></ul>' }
   ];
+
+  var GRAINS = [
+    ['wheat', ['wheat', 'gandum', 'gundum', 'گندم'], 'Gandum (Wheat)', 'Wheat', 'گندم', 'Poori gandum: chokar samait, fibre, vitamin B aur iron.', 'Whole wheat with its bran: fibre, B vitamins and iron.', 'پوری گندم چوکر سمیت: فائبر، وٹامن بی اور آئرن۔', 'mg', 'Gluten hai: celiac ya gluten allergy wale Gluten Free Atta lein.', 'Contains gluten: people with celiac or gluten allergy should take Gluten Free Atta.', 'اس میں گلوٹن ہے: سیلیک یا گلوٹن الرجی والے گلوٹن فری آٹا لیں۔'],
+    ['moringa', ['moringa', 'sohanjna', 'sohanjana', 'suhanjna', 'مورنگا', 'سہانجنا'], 'Moringa (Sohanjna)', 'Moringa', 'مورنگا (سہانجنا)', 'Pattiyon ka powder: protein, calcium, iron aur vitamin A se bharpoor.', 'Leaf powder rich in protein, calcium, iron and vitamin A.', 'پتوں کا پاؤڈر: پروٹین، کیلشیم، آئرن اور وٹامن اے سے بھرپور۔', 'mg,gf', 'Hamla mein moringa ke capsule/supplement doctor se pooch kar lein; atte mein thori miqdar khuraak hai.', 'In pregnancy, take moringa supplements only on doctor advice; the small amount in atta is food.', 'حمل میں مورنگا سپلیمنٹ ڈاکٹر سے پوچھ کر لیں؛ آٹے میں تھوڑی مقدار خوراک ہے۔'],
+    ['quinoa', ['quinoa', 'kinwa', 'keenwa', 'کینوا'], 'Quinoa', 'Quinoa', 'کینوا', 'Mukammal protein (9 zaroori amino acids), magnesium aur iron; gluten free.', 'Complete protein (all 9 essential amino acids), magnesium and iron; gluten free.', 'مکمل پروٹین (9 ضروری امینو ایسڈ)، میگنیشیم اور آئرن؛ گلوٹن فری۔', 'mg,gf', '', '', ''],
+    ['flaxseed', ['flax', 'alsi', 'alsee', 'linseed', 'السی'], 'Alsi (Flaxseed)', 'Flaxseed', 'السی', 'Omega-3 (ALA) aur bohat zyada fibre: dil aur qabz ke liye acha.', 'Plant omega-3 (ALA) and very high fibre: good for the heart and constipation.', 'اومیگا تھری (اے ایل اے) اور بہت زیادہ فائبر: دل اور قبض کے لیے اچھا۔', 'mg,gf', 'Pani munasib miqdar mein piyein; khoon patla karne ki dawai lene wale doctor se poochein.', 'Drink enough water; people on blood thinners should ask their doctor.', 'پانی مناسب پئیں؛ خون پتلا کرنے کی دوا لینے والے ڈاکٹر سے پوچھیں۔'],
+    ['sorghum', ['sorghum', 'jowar', 'jawar', 'juwar', 'جوار'], 'Jowar (Sorghum)', 'Sorghum', 'جوار', 'Qudrati gluten free, aahista hazm hone wala nishasta: der tak energy; iron aur antioxidants.', 'Naturally gluten free; slow-digesting starch for steady energy; iron and antioxidants.', 'قدرتی گلوٹن فری؛ آہستہ ہضم ہونے والا نشاستہ: دیر تک توانائی؛ آئرن اور اینٹی آکسیڈنٹ۔', 'mg,gf', '', '', ''],
+    ['millet', ['millet', 'bajra', 'bajray', 'bajre', 'باجرا', 'باجرے'], 'Bajra (Pearl Millet)', 'Pearl Millet', 'باجرا', 'Anaaj mein sab se zyada iron walon mein se; fibre se pait der tak bhara; gluten free, sardiyon ki garam energy.', 'One of the highest-iron cereals; fibre keeps you full; gluten free, warm winter energy.', 'اناج میں سب سے زیادہ آئرن والوں میں سے؛ فائبر سے پیٹ دیر تک بھرا؛ گلوٹن فری، سردیوں کی گرم توانائی۔', 'mg,gf', 'Thyroid wale bohat zyada miqdar na lein; mile jule atte mein aam miqdar theek hai.', 'Thyroid patients should avoid very large amounts; normal amounts in mixed atta are fine.', 'تھائیرائیڈ والے بہت زیادہ مقدار نہ لیں؛ ملے جلے آٹے میں عام مقدار ٹھیک ہے۔'],
+    ['blackchickpeas', ['chickpea', 'chana', 'chane', 'chanay', 'چنا', 'چنے'], 'Kale Chane (Black Chickpeas)', 'Black Chickpeas', 'کالے چنے', 'Zyada protein (takreeban 20 g / 100 g), fibre aur folate; sugar aahista barhti hai.', 'High protein (about 20 g per 100 g), fibre and folate; slow sugar rise.', 'زیادہ پروٹین (تقریباً 20 گرام فی 100 گرام)، فائبر اور فولیٹ؛ شوگر آہستہ بڑھتی ہے۔', 'mg,gf', '', '', ''],
+    ['rice', ['rice', 'chawal', 'chaawal', 'چاول'], 'Chawal (Rice)', 'Rice', 'چاول', 'Halka, asaani se hazm, qudrati gluten free: Gluten Free Atta ki bunyaad.', 'Light, easy to digest, naturally gluten free: the base of Gluten Free Atta.', 'ہلکا، آسانی سے ہضم، قدرتی گلوٹن فری: گلوٹن فری آٹے کی بنیاد۔', 'gf', '', '', '']
+  ];
+  function grainSay(g, l) {
+    var inp = g[8].split(',').map(function (k) { return k === 'mg' ? L(l, 'Multigrain (Sugar Free) Atta', 'Multigrain (Sugar Free) Atta', 'ملٹی گرین (شوگر فری) آٹا') : L(l, 'Gluten Free Atta', 'Gluten Free Atta', 'گلوٹن فری آٹا'); }).join(L(l, ' aur ', ' and ', ' اور '));
+    var care = L(l, g[9], g[10], g[11]);
+    say('<b>' + L(l, g[2], g[3], g[4]) + '</b>\n' + L(l, g[5], g[6], g[7]) + '\n' + L(l, 'Al Kissan ye khaiton se direct leta hai. Ye in atton mein hai: ', 'Al Kissan sources it directly from the fields. It is in: ', 'الکسان یہ کھیتوں سے براہ راست لیتا ہے۔ یہ ان آٹوں میں ہے: ') + '<b>' + inp + '</b>.' + (care ? '\n<i>' + care + '</i>' : ''));
+    acts([{ t: L(l, '📖 Poori Tafseel', '📖 Full Details', '📖 مکمل تفصیل'), href: '/grains/' + g[0], c: 'rd' }, { t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: function () { startOrder(g[8].indexOf('mg') > -1 ? null : 'gf', l); } }, { t: 'Menu', run: function () { acts(MENU); } }]);
+  }
   function kbFind(q) {
     var best = null, bs = 0;
     KB.forEach(function (e) {
@@ -346,6 +363,47 @@
         'Wa Alaikum Assalam! 🌾 I am the <b>Al Kissan Foods<sup style="font-size:.55em;margin-left:1px">TM</sup> Assistant</b>. Ask me about Al Kissan atta, prices, the right atta for sugar, the nearest store, delivery, or place an order.',
         'وعلیکم السلام! 🌾 میں <b>الکسان فوڈز اسسٹنٹ</b> ہوں۔ الکسان کے آٹے، قیمت، شوگر کے لیے صحیح آٹا، قریبی سٹور، ڈیلیوری یا آرڈر: بتائیں کیا مدد کروں؟'));
       acts(MENU); return;
+    }
+    // ---- clear answers before the knowledge base: certificates, order with quantity, grains, ingredients, nutrition, office address
+    var prodKw = has(q, ['multigrain', 'multi grain', 'malti', 'ملٹی', 'gluten', 'گلوٹن', 'barley', ' jau ', ' jo ', 'جو کا', 'corn', 'makai', 'makki', 'مکئی', 'chakki', 'چکی']);
+    if (has(q, ['halal', ' iso', 'pfa', 'food authority', 'certif', 'licen', 'psqca', 'pcsir', 'qarshi', 'حلال', 'سرٹیفکیٹ', 'لائسنس', 'registr', 'secp', 'رجسٹر', 'trademark', 'trade mark', 'ٹریڈ مارک', 'approved', 'authentic', 'tested', 'lab test'])) {
+      say(L(l, '<b>Al Kissan ke certificates aur registration:</b><ul><li><b>Punjab Food Authority (PFA)</b> licensed</li><li><b>Halal</b> certified</li><li><b>ISO 22000:2018</b> (food safety), <b>ISO 9001:2015</b> (quality), <b>ISO 50001:2018</b> (energy)</li><li><b>Pakistan Standards (PSQCA)</b></li><li>Lab tested: <b>PCSIR</b> aur <b>Qarshi Research</b></li><li><b>Fortified Flour</b> aur <b>100% Natural</b></li></ul>Company: <b>AK Organics Food Pvt. Ltd®</b>, SECP registered; brand <b>Al Kissan Foods™</b>. Saare certificates website par "Licensed And Certified" mein dekh sakte hain.',
+        '<b>Al Kissan certificates and registration:</b><ul><li><b>Punjab Food Authority (PFA)</b> licensed</li><li><b>Halal</b> certified</li><li><b>ISO 22000:2018</b> (food safety), <b>ISO 9001:2015</b> (quality), <b>ISO 50001:2018</b> (energy)</li><li><b>Pakistan Standards (PSQCA)</b></li><li>Lab tested by <b>PCSIR</b> and <b>Qarshi Research</b></li><li><b>Fortified Flour</b> and <b>100% Natural</b></li></ul>Company: <b>AK Organics Food Pvt. Ltd®</b>, registered with SECP; brand <b>Al Kissan Foods™</b>. See every certificate under "Licensed And Certified" on the website.',
+        '<b>الکسان کے سرٹیفکیٹ اور رجسٹریشن:</b><ul><li><b>پنجاب فوڈ اتھارٹی</b> سے لائسنس یافتہ</li><li><b>حلال</b> سرٹیفائیڈ</li><li><b>ISO 22000:2018</b> (فوڈ سیفٹی)، <b>ISO 9001:2015</b> (کوالٹی)، <b>ISO 50001:2018</b> (توانائی)</li><li><b>پاکستان سٹینڈرڈز (PSQCA)</b></li><li>لیب ٹیسٹڈ: <b>PCSIR</b> اور <b>قرشی ریسرچ</b></li><li><b>فورٹیفائیڈ آٹا</b> اور <b>100% قدرتی</b></li></ul>کمپنی: <b>AK Organics Food Pvt. Ltd®</b>، ایس ای سی پی میں رجسٹرڈ؛ برانڈ <b>الکسان فوڈز™</b>۔'));
+      acts([{ t: L(l, '📜 Certificates Dekhein', '📜 See Certificates', '📜 سرٹیفکیٹ دیکھیں'), href: '/#certs', c: 'rd' }, { t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: function () { startOrder(null, l); } }, { t: 'Menu', run: function () { acts(MENU); } }]);
+      return;
+    }
+    var qtyM = q.match(/ (\d{1,3}) ?(bag|bags|packet|packets|pack|packs|bori|thaila|thaile|عدد|پیکٹ|بیگ)/);
+    var kgM = / (5|2\.5|2|1) ?(kg|kilo|کلو)/.test(q) || /2\.5|ڈھائی|dhai/.test(q);
+    if (has(q, ['chahiye', 'chahie', 'chaiye', 'chahye', 'چاہیے', 'want', 'need', ' lena', ' leni', 'bhej', 'send me', 'mangwa', 'منگوا', 'order', 'buy', 'khareed', 'kharid', 'خرید', 'آرڈر', 'de do', 'dedo', 'دے دیں']) && (qtyM || kgM)) {
+      var kp = /2\.5|ڈھائی|dhai/.test(q) ? 'mg25' : has(q, ['gluten', 'گلوٹن']) ? 'gf' : has(q, ['barley', ' jau ', ' jo ', 'جو']) ? 'barley' : (/ 5 ?(kg|kilo|کلو)/.test(q) || has(q, ['multigrain', 'malti', 'ملٹی', 'sugar free'])) ? 'mg5' : / 1 ?(kg|kilo|کلو)/.test(q) ? 'barley' : / 2 ?(kg|kilo|کلو)/.test(q) ? 'gf' : null;
+      var n0 = qtyM ? parseInt(qtyM[1], 10) : 0;
+      var op = kp && OPC.filter(function (o) { return o[0] === kp; })[0];
+      if (op && n0 > 0 && n0 < 500) { flow = { step: 'qty', items: [], l: l, cur: op }; gotQty(n0); }
+      else startOrder(kp, l);
+      return;
+    }
+    if (!prodKw) {
+      for (var gi = 0; gi < GRAINS.length; gi++) { if (has(q, GRAINS[gi][1])) { grainSay(GRAINS[gi], l); return; } }
+    }
+    if (!prodKw && has(q, ['ingredient', 'ajza', 'اجزاء', 'kya kya', 'dala', 'daala', 'ڈالا', 'shamil', 'contain', 'made of', 'andar kya', 'what is in', "what's in", 'whats in', 'kis cheez', 'grains', 'anaj', 'اناج', 'mix'])) {
+      say(L(l, '<b>Multigrain (Sugar Free) Atta</b> ke 9 ajza: ' + MG.join(', ') + '.\n<b>Gluten Free Atta</b> ke 8 ajza (gandum aur jau ke baghair): ' + GFI.join(', ') + '.\n<b>Barley Atta</b>: 100% jau.\nSab khaiton se direct, qudrati, koi chemical ya preservative nahi.',
+        '<b>Multigrain (Sugar Free) Atta</b> has 9 grains: ' + MG.join(', ') + '.\n<b>Gluten Free Atta</b> has 8 (no wheat, no barley): ' + GFI.join(', ') + '.\n<b>Barley Atta</b>: 100% barley.\nAll sourced directly from the fields, natural, no chemicals or preservatives.',
+        '<b>ملٹی گرین (شوگر فری) آٹا</b>: گندم، مکئی، مورنگا، کینوا، السی، جوار، باجرا، جو، کالے چنے (9 اجزاء)۔\n<b>گلوٹن فری آٹا</b>: چاول، مکئی، مورنگا، کینوا، السی، جوار، باجرا، کالے چنے (8 اجزاء، گندم اور جو کے بغیر)۔\n<b>جو کا آٹا</b>: 100% جو۔\nسب کھیتوں سے براہ راست، قدرتی، کوئی کیمیکل یا پریزرویٹو نہیں۔'));
+      acts([{ t: L(l, '🌾 Har Grain Ki Tafseel', '🌾 Details Of Each Grain', '🌾 ہر اناج کی تفصیل'), href: '/grains', c: 'rd' }, { t: 'Prices', ask: 'Prices' }, { t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: function () { startOrder(null, l); } }]);
+      return;
+    }
+    if (has(q, ['calorie', 'calori', 'kcal', 'کیلوری', 'protein', 'پروٹین', 'fibre', 'fiber', 'فائبر', 'nutrition value', 'nutrition fact', 'غذائیت', 'carb'])) {
+      say(L(l, 'Al Kissan atta <b>fibre aur protein se bharpoor</b> hai kyun ke is mein poore anaaj, alsi, kale chane, quinoa aur moringa hain. Har pack ke label par nutrition table likhi hai.\nHar grain ki 100 gram nutrition (protein, fibre, iron, calories) official sources (USDA, FAO) ke saath website ke Grains page par hai.',
+        'Al Kissan atta is <b>rich in fibre and protein</b> because it uses whole grains, flaxseed, black chickpeas, quinoa and moringa. Every pack has its nutrition table on the label.\nThe per-100 g nutrition of each grain (protein, fibre, iron, calories), with official sources (USDA, FAO), is on the Grains page.',
+        'الکسان آٹا <b>فائبر اور پروٹین سے بھرپور</b> ہے کیونکہ اس میں ثابت اناج، السی، کالے چنے، کینوا اور مورنگا ہیں۔ ہر پیک کے لیبل پر غذائیت کا جدول ہے۔\nہر اناج کی 100 گرام غذائیت سرکاری ذرائع (USDA، FAO) کے ساتھ ویب سائٹ کے Grains صفحے پر ہے۔'));
+      acts([{ t: L(l, '🌾 Nutrition Dekhein', '🌾 See Nutrition', '🌾 غذائیت دیکھیں'), href: '/grains', c: 'rd' }, { t: 'Diet Plan', ask: 'Diet plan' }, { t: 'Menu', run: function () { acts(MENU); } }]);
+      return;
+    }
+    if (has(q, ['address', 'adress', 'پتہ', 'office', 'دفتر', 'head office']) && !has(q, ['store', 'shop', 'dukan', 'دکان', 'mart', 'milta', 'near', 'qareeb', 'nazdeek', 'سٹور'])) {
+      say('<b>Al Kissan Foods™ · AK Organics Food Pvt. Ltd®</b>\n<b>Office:</b> Office 305, Sector A2, Block 4, Haider Road, Township, Lahore\n<b>Call / WhatsApp:</b> ' + PHONE + '\n<b>Email:</b> akorganicsfoodpvtltd@gmail.com\n<b>Timing:</b> Mon–Sat, 10 AM To 6 PM');
+      acts([{ t: 'Call ' + PHONE, href: 'tel:+923004809083', c: 'rd' }, { t: '📍 ' + L(l, 'Store Dhoondein', 'Find A Store', 'سٹور ڈھونڈیں'), ask: 'Store kahan hai?' }, { t: L(l, '🛒 Order Karein', '🛒 Order Now', '🛒 آرڈر کریں'), run: function () { startOrder(null, l); } }]);
+      return;
     }
     var kbe = kbFind(q);
     if (kbe) { kbSay(kbe, l); return; }
@@ -396,7 +454,7 @@
       return;
     }
     if (has(q, ['deliver', 'delivery', 'shipping', 'courier', 'ڈیلیوری', 'cod', 'cash on', 'payment', 'pay ', 'jazz', 'easypaisa', 'bank', 'ادائیگی'])) {
-      say(L(l, '<b>Free delivery poore Pakistan mein</b> aur <b>Cash On Delivery</b>: paise saman milne par dein.\nOrder WhatsApp par confirm hota hai; delivery ka waqt aap ka shehar dekh kar team batati hai.\n14 din ki money back guarantee bhi hai.', '<b>Free delivery all over Pakistan</b> and <b>Cash On Delivery</b>: pay when you receive the goods.\nOrders are confirmed on WhatsApp; the team tells you the delivery time for your city.\nThere is also a 14-day money back guarantee.', '<b>پورے پاکستان میں مفت ڈیلیوری</b> اور <b>کیش آن ڈیلیوری</b>: پیسے سامان ملنے پر دیں۔\nآرڈر واٹس ایپ پر کنفرم ہوتا ہے، ڈیلیوری کا وقت آپ کا شہر دیکھ کر ٹیم بتاتی ہے۔\n14 دن کی منی بیک گارنٹی بھی ہے۔'));
+      say(L(l, '<b>Free delivery poore Pakistan mein</b> aur <b>Cash On Delivery</b>: paise saman milne par dein.\nOrder WhatsApp par confirm hote hi delivery ka din bata diya jata hai.\n14 din ki money back guarantee bhi hai.', '<b>Free delivery all over Pakistan</b> and <b>Cash On Delivery</b>: pay when you receive the goods.\nAs soon as the order is confirmed on WhatsApp, you are told the delivery day.\nThere is also a 14-day money back guarantee.', '<b>پورے پاکستان میں مفت ڈیلیوری</b> اور <b>کیش آن ڈیلیوری</b>: پیسے سامان ملنے پر دیں۔\nآرڈر واٹس ایپ پر کنفرم ہوتا ہے، ڈیلیوری کا وقت آپ کا شہر دیکھ کر ٹیم بتاتی ہے۔\n14 دن کی منی بیک گارنٹی بھی ہے۔'));
       acts([orderBtn('Order On WhatsApp', 'Assalam-o-Alaikum, I want to order Al Kissan atta with free delivery.'), { t: 'Prices', ask: 'Prices' }]);
       return;
     }
