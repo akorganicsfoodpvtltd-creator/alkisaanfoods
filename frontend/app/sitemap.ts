@@ -17,6 +17,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/diet-plan`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/stores`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE}/find-nearest-store`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE}/products`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE}/grains`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...["wheat", "corn", "moringa", "quinoa", "flaxseed", "sorghum", "millet", "barley", "blackchickpeas", "rice"].map((g) => ({ url: `${SITE}/grains/${g}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 
   try {
