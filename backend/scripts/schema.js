@@ -131,6 +131,20 @@ export async function ensureSchema() {
       schemaState.seeded.stores = rows.length;
     }
 
+    // One-time price update (owner, 18 Dec 2026): same prices as the homepage.
+    // Runs once; later price changes from the admin panel are kept.
+    const [[pf]] = await db.query("SELECT v FROM app_settings WHERE k = 'prices_2026_12_18'");
+    if (!pf) {
+      const PRICES = [["Multigrain Flour 5KG", 2450], ["Multigrain Flour 2.5KG", 1450], ["Gluten Free Flour 2KG", 1550], ["Barley Flour 1KG", 650]];
+      let changed = 0;
+      for (const [name, price] of PRICES) {
+        const [r] = await db.query("UPDATE products SET price = ? WHERE name LIKE ?", [price, `%${name}`]);
+        changed += r.affectedRows || 0;
+      }
+      await db.query("INSERT IGNORE INTO app_settings (k, v) VALUES ('prices_2026_12_18', ?)", [String(changed)]);
+      schemaState.prices = changed;
+    }
+
     schemaState.done = true;
     console.log("✅ Schema ready", schemaState.seeded);
   } catch (err) {
