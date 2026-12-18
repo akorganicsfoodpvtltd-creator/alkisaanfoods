@@ -5,6 +5,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 
+import { adminOnly } from "../middleware/auth.js";
 const router = express.Router();
 
 // Configure multer for image upload
@@ -71,7 +72,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // POST /api/products — add new product (FOR JSON DATA WITH CLOUDINARY URL)
-router.post("/", async (req, res) => {
+router.post("/", adminOnly, async (req, res) => {
   try {
     console.log('Adding product request body:', req.body);
     
@@ -132,7 +133,7 @@ router.post("/", async (req, res) => {
 });
 
 // POST /api/products/upload — add new product with file upload
-router.post("/upload", upload.single('image'), async (req, res) => {
+router.post("/upload", adminOnly, upload.single('image'), async (req, res) => {
   try {
     console.log('Adding product with file upload:');
     console.log('Body:', req.body);
@@ -197,7 +198,7 @@ router.post("/upload", upload.single('image'), async (req, res) => {
 });
 
 // PUT /api/products/:id — update product (FOR JSON DATA WITH CLOUDINARY URL)
-router.put("/:id", async (req, res) => {
+router.put("/:id", adminOnly, async (req, res) => {
   try {
     const { id } = req.params;
     console.log('Updating product ID:', id);
@@ -257,7 +258,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // PUT /api/products/:id/upload — update product with file upload
-router.put("/:id/upload", upload.single('image'), async (req, res) => {
+router.put("/:id/upload", adminOnly, upload.single('image'), async (req, res) => {
   try {
     const { id } = req.params;
     console.log('Updating product with file upload - ID:', id);
@@ -331,7 +332,7 @@ router.put("/:id/upload", upload.single('image'), async (req, res) => {
 });
 
 // DELETE /api/products/:id — delete product
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", adminOnly, async (req, res) => {
   try {
     const { id } = req.params;
     

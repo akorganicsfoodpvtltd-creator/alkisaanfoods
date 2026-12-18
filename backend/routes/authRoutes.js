@@ -35,6 +35,11 @@ router.post("/logout", logout);
 // Google OAuth login route
 router.get(
   "/google",
+  (req, res, next) => {
+    // Google login stays off until GOOGLE_CLIENT_ID is added in Railway: send the visitor back with a clear message
+    if (!process.env.GOOGLE_CLIENT_ID) return res.redirect(`${process.env.FRONTEND_URL || "https://www.alkissanfoods.com"}/login?error=google_not_ready`);
+    next();
+  },
   passport.authenticate("google", {
     scope: ["profile", "email"],
     prompt: "select_account"

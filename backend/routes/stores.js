@@ -2,6 +2,7 @@
 import express from "express";
 import db from "../config/db.js";
 
+import { adminOnly } from "../middleware/auth.js";
 const router = express.Router();
 
 // GET /api/stores — fetch all stores for headline ticker and nearest store
@@ -90,7 +91,7 @@ router.get("/:id", async (req, res) => {
 });
 
 // POST /api/stores — add new store
-router.post("/", async (req, res) => {
+router.post("/", adminOnly, async (req, res) => {
   try {
     console.log('📝 Adding store request body:', req.body);
     
@@ -164,7 +165,7 @@ router.post("/", async (req, res) => {
 });
 
 // PUT /api/stores/:id — update store by ID
-router.put("/:id", async (req, res) => {
+router.put("/:id", adminOnly, async (req, res) => {
   try {
     const { id } = req.params;
     console.log('📝 Updating store ID:', id);
@@ -260,7 +261,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE /api/stores/:id — delete store by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", adminOnly, async (req, res) => {
   try {
     const { id } = req.params;
     
