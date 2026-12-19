@@ -32,6 +32,15 @@ async function getProduct(slug) {
 
 const SITE = "https://alkissanfoods.com";
 
+// The keyword guide page each product belongs to
+const guideFor = (product) => {
+  const t = `${product.category || ""} ${product.name || ""}`.toLowerCase();
+  if (t.includes("gluten")) return { href: "/gluten-free-atta", label: "Gluten Free Atta guide: ingredients, benefits and FAQ" };
+  if (t.includes("barley")) return { href: "/jau-ka-atta", label: "Jau Ka Atta (Barley Flour) guide: benefits and FAQ" };
+  if (t.includes("multigrain")) return { href: "/multigrain-atta", label: "Multigrain Atta guide: 9 grains, benefits and FAQ" };
+  return null;
+};
+
 // Keyword-rich name for search results, e.g. "Multigrain Atta (Sugar Free)"
 const seoName = (product) => {
   const t = `${product.category || ""} ${product.name || ""}`.toLowerCase();
@@ -139,12 +148,49 @@ export default async function ProductPage({ params }) {
             </p>
           )}
 
-          <Link
-            href="/#products"
-            className="mt-6 inline-block bg-green-600 text-white px-6 py-2 rounded"
-          >
-            Order Now
-          </Link>
+          <p className="mt-4 text-gray-700">
+            Free delivery all over Pakistan · Cash on delivery · Available at 92 stores in 19 cities
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/923004809083?text=${encodeURIComponent(`Assalam-o-Alaikum, I want to order ${product.name}.`)}`}
+              target="_blank"
+              rel="noopener"
+              className="inline-block bg-green-600 text-white px-6 py-2 rounded"
+            >
+              Order On WhatsApp
+            </a>
+            <Link href="/#products" className="inline-block border border-green-600 text-green-700 px-6 py-2 rounded">
+              Order Now
+            </Link>
+            <Link href="/stores" className="inline-block border border-green-600 text-green-700 px-6 py-2 rounded">
+              Find A Store
+            </Link>
+          </div>
+
+          <div className="mt-8 rounded-lg bg-green-50 p-4 text-gray-800">
+            <p className="font-semibold text-green-800">Learn more</p>
+            <ul className="mt-2 list-disc pl-5 space-y-1">
+              {guideFor(product) && (
+                <li>
+                  <Link href={guideFor(product).href} className="text-green-700 underline">
+                    {guideFor(product).label}
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link href="/grains" className="text-green-700 underline">
+                  All grains used in Al Kissan flour
+                </Link>
+              </li>
+              <li>
+                <Link href="/distribution" className="text-green-700 underline">
+                  Wholesale and distribution for stores and pharmacies
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
