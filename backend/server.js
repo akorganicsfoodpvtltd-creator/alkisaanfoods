@@ -19,6 +19,7 @@ import aiRoutes from './routes/ai.js';
 import dietRoutes from './routes/diet.js';
 import profileRoutes from './routes/profile.js';
 import { ensureSchema, schemaState } from './scripts/schema.js';
+import { startDailyCleanup } from './utils/cleanup.js';
 import "./config/passport.js";
 
 dotenv.config();
@@ -95,6 +96,7 @@ app.use((req, res) => {
 // Database initialization
 ensureSchema().then(() => initDatabase()).then(() => {
   console.log("Database initialized");
+  startDailyCleanup();
 });
 
 // START SERVER
