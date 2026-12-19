@@ -75,7 +75,10 @@ function limited(ip) {
 function toCloudinary(file) {
   return new Promise((resolve, reject) => {
     const s = cloudinary.uploader.upload_stream(
-      { folder: "diet-payments", resource_type: "auto" },
+      // Photos are shrunk on upload (max 1200px, compressed) so storage stays small; PDFs are kept as they are
+      file.mimetype === "application/pdf"
+        ? { folder: "diet-payments", resource_type: "auto" }
+        : { folder: "diet-payments", resource_type: "image", transformation: [{ width: 1200, height: 1200, crop: "limit", quality: "auto:eco" }] },
       (err, res) => (err ? reject(err) : resolve(res))
     );
     s.end(file.buffer);
